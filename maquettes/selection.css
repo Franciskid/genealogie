@@ -1,0 +1,46 @@
+/* Sélectionner une zone : le voile qui reçoit le tracé, le cadre, la barre et ses fenêtres. */
+#sel-voile { position: absolute; inset: 0; cursor: crosshair; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; overflow: hidden; }
+#sel-voile i { position: absolute; border: 1.5px solid var(--accent); border-radius: 4px; background: color-mix(in srgb, var(--accent) 10%, transparent); pointer-events: none; }
+
+#sel-barre { position: absolute; z-index: 6; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2px 4px; width: max-content; padding: 6px 6px 6px 14px; background: var(--carte); border: 1px solid var(--trait2); border-radius: 13px; box-shadow: var(--ombre2); font-size: 14px; }
+#sel-barre[hidden] { display: none; }
+#sel-barre b { margin-right: 6px; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+#sel-barre p { margin: 0; padding: 4px 6px 4px 0; }
+#sel-barre button { min-height: 34px; padding: 0 11px; border-radius: 8px; font-weight: 500; white-space: nowrap; }
+#sel-barre button:not(.fort):hover { background: var(--survol); }
+#sel-barre .fort { height: auto; }
+.sel-zone { display: flex; gap: 4px; }
+#sel-barre .sel-x { display: grid; place-items: center; min-width: 34px; padding: 0; }
+.sel-x svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
+
+#sel-boite { width: min(520px, calc(100vw - 24px)); max-height: min(720px, calc(100dvh - 24px)); padding: 0 20px; border: 0; border-radius: 18px; background: var(--carte); color: var(--texte); box-shadow: var(--ombre2); overflow: auto; }
+#sel-boite::backdrop { background: rgb(16 18 20 / .38); }
+#sel-boite > header { all: unset; position: sticky; top: 0; z-index: 1; display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 18px 0 10px; background: var(--carte); }
+#sel-boite h2 { margin: 6px 0 0; font-size: 19px; font-weight: 600; line-height: 1.25; letter-spacing: -.02em; text-wrap: balance; }
+#sel-boite .croix { flex: none; margin-right: -8px; }
+.sel-corps { padding-bottom: 14px; }
+#sel-boite footer { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; padding: 12px 0 16px; background: var(--carte); border-top: 1px solid var(--trait); }
+
+/* Les chiffres d'une sélection : chaque ligne mène quelque part */
+#chiffres .colonnes li { display: block; padding: 0; }
+#chiffres .colonnes li > button { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 8px; width: 100%; padding: 3px 0 8px; text-align: left; }
+#chiffres .colonnes li > button:hover span { text-decoration: underline; text-underline-offset: 3px; }
+#chiffres dd button { font: inherit; letter-spacing: inherit; }
+#chiffres dd button:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+
+@media (pointer: coarse) {
+  #sel-barre button, #chiffres .colonnes li > button { min-height: 44px; }
+  #sel-barre .sel-x { min-width: 44px; }
+  #chiffres .colonnes li > button { align-content: center; }
+}
+@media (max-width: 820px) {
+  #sel-barre { padding: 6px; gap: 2px 0; }
+  #sel-barre button { padding: 0 6px; font-size: 13px; }
+  #sel-barre b { margin: 0 4px; font-size: 13px; }
+  #sel-barre p { font-size: 13px; }
+  .sel-zone { display: contents; } /* chaque bouton passe à la ligne pour lui seul : deux rangs au lieu de trois */
+  #chiffres .colonnes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 18px; }
+}
+@media (max-width: 820px) and (orientation: portrait), (max-width: 820px) and (min-height: 501px) {
+  main:has(aside:is(.haut, .glisse)):not(:has(> section:not([hidden]))) #sel-barre, main:has(> #carte:not([hidden])):has(aside:is(.haut, .glisse)) #sel-barre { visibility: hidden; }
+}

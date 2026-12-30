@@ -1,0 +1,91 @@
+{
+  "armes": [
+    {
+      "nom": "Moreau",
+      "fichier": "moreau.png",
+      "legende": "D’azur au chevron d’or accompagné de trois étoiles de même (blason fictif de démonstration).",
+      "histoire": "Armoiries imaginaires illustrant l’affichage héraldique dans l’arbre, les éventails et les fiches familiales.",
+      "confiance": "sure"
+    },
+    {
+      "nom": "Lambert",
+      "fichier": "lambert.png",
+      "legende": "D’azur à l’ancre d’or accostée de deux besants d’argent (blason fictif de démonstration).",
+      "histoire": "Évoque les lignées maritimes imaginaires de Bordeaux et La Rochelle.",
+      "confiance": "sure"
+    },
+    {
+      "nom": "Martin",
+      "fichier": "martin.png",
+      "legende": "De gueules à la fasce d’or chargée de trois losanges de sable, accompagnée de deux besants d’or (blason fictif).",
+      "confiance": "sure"
+    },
+    {
+      "nom": "Garnier",
+      "fichier": "garnier.png",
+      "legende": "De sinople à la bande d’or chargée de trois tourteaux de gueules (blason fictif).",
+      "confiance": "sure"
+    },
+    {
+      "nom": "Lefèvre",
+      "fichier": "lefevre.png",
+      "legende": "D’or à la croix de gueules cantonnée de quatre billettes d’azur (blason fictif).",
+      "confiance": "sure"
+    },
+    {
+      "nom": "Blanc",
+      "fichier": "blanc.png",
+      "legende": "D’argent au sapin de sinople sur un mont d’or, au chef d’azur chargé d’une étoile d’or (blason fictif).",
+      "confiance": "sure"
+    },
+    {
+      "nom": "Fontaine",
+      "fichier": "fontaine.png",
+      "legende": "Fascé ondé d’azur et d’argent de six pièces (blason fictif de démonstration).",
+      "confiance": "sure"
+    },
+    {
+      "nom": "Perrin",
+      "fichier": "perrin.png",
+      "legende": "De gueules à la tour d’argent maçonnée de sable, accostée de deux croissants d’or (blason fictif).",
+      "confiance": "sure"
+    },
+    {
+      "nom": "Rousseau",
+      "fichier": "rousseau.png",
+      "legende": "Écartelé d’or et de gueules à quatre étoiles de l’un en l’autre (blason fictif).",
+      "confiance": "sure"
+    },
+    {
+      "nom": "Mercier",
+      "fichier": "mercier.png",
+      "legende": "D’argent à trois chevrons de gueules (blason fictif de démonstration).",
+      "confiance": "sure"
+    },
+    {
+      "nom": "Morel",
+      "fichier": "morel.png",
+      "legende": "De sable au sautoir d’or cantonné de quatre besants d’argent (blason fictif).",
+      "confiance": "sure"
+    },
+    {
+      "nom": "Girard",
+      "fichier": "girard.png",
+      "legende": "Palé d’or et d’azur de six pièces (blason fictif de démonstration).",
+      "confiance": "sure"
+    },
+    {
+      "nom": "Renaud",
+      "fichier": "renaud.png",
+      "legende": "D’azur au soleil rayonnant d’or (blason fictif de démonstration).",
+      "confiance": "sure"
+    },
+    {
+      "nom": "Duval",
+      "fichier": "duval.png",
+      "legende": "D’argent à trois losanges d’azur posés en fasce, accompagnés de deux roses de gueules (blason fictif).",
+      "confiance": "sure"
+    }
+  ],
+  "portraits": []
+}

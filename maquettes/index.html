@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="format-detection" content="telephone=no, date=no, address=no">
+<link rel="icon" href="/icone.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icone-180.png?v=2">
+<link rel="manifest" href="/manifest.webmanifest?v=2" crossorigin="use-credentials">
+<meta name="theme-color" content="#f7f7f8">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Généalogie">
+<meta name="referrer" content="no-referrer">
+<title>Généalogie</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/menu.css">
+<link rel="stylesheet" href="/vendor/maplibre-gl.css">
+<link rel="stylesheet" href="/carte.css">
+<link rel="stylesheet" href="/ancetres.css">
+<link rel="stylesheet" href="/admin.css">
+<link rel="stylesheet" href="/editer.css">
+<link rel="stylesheet" href="/chemins.css">
+<link rel="stylesheet" href="/anniversaires.css">
+<link rel="stylesheet" href="/propositions.css">
+<link rel="stylesheet" href="/couleurs.css">
+<link rel="stylesheet" href="/selection.css">
+<link rel="stylesheet" href="/epoque.css">
+<link rel="stylesheet" href="/livre.css">
+<link rel="stylesheet" href="/astuces.css">
+<link rel="stylesheet" href="/vies.css">
+<link rel="stylesheet" href="/maisons.css">
+<link rel="stylesheet" href="/terres.css">
+<link rel="stylesheet" href="/telephone.css">
+<script src="/vendor/d3.min.js" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="/filtres.css">
+</head>
+<body>
+<header>
+  <svg hidden><symbol id="logo" viewBox="0 0 512 512"><g fill="currentColor"><circle cx="256" cy="256" r="232" fill="none" stroke="currentColor" stroke-width="18"/><g transform="translate(256 262) scale(6.3) translate(-32 -31.1)"><path fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" d="M26.1 43.8H20.2A7.4 7.4 0 0 1 15.7 30.4A8.2 8.2 0 0 1 23.2 16.5A9 9 0 0 1 40.8 16.5A8.2 8.2 0 0 1 48.3 30.4A7.4 7.4 0 0 1 43.8 43.8H37.9M32 54.7V21.8M32 40.2C25.7 38.5 21.8 34.8 21.8 29.3M32 40.2C38.3 38.5 42.2 34.8 42.2 29.3"/><circle cx="32" cy="21.8" r="3.3"/><circle cx="21.8" cy="28.5" r="3"/><circle cx="42.2" cy="28.5" r="3"/></g></g></symbol><symbol id="logo-petit" viewBox="0 0 512 512"><g fill="currentColor"><circle cx="256" cy="256" r="228" fill="none" stroke="currentColor" stroke-width="24"/><g transform="translate(256 262) scale(6.1) translate(-32 -31.1)"><path fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" d="M26.1 43.8H20.2A7.4 7.4 0 0 1 15.7 30.4A8.2 8.2 0 0 1 23.2 16.5A9 9 0 0 1 40.8 16.5A8.2 8.2 0 0 1 48.3 30.4A7.4 7.4 0 0 1 43.8 43.8H37.9M32 54.7V21.8M32 40.2C25.7 38.5 21.8 34.8 21.8 29.3M32 40.2C38.3 38.5 42.2 34.8 42.2 29.3"/><circle cx="32" cy="21.8" r="3.5"/><circle cx="21.8" cy="28.5" r="3.2"/><circle cx="42.2" cy="28.5" r="3.2"/></g></g></symbol></svg>
+  <h1><a href="/" id="b-accueil" aria-label="Généalogie, revenir à toute la famille"><svg viewBox="0 0 512 512" aria-hidden="true"><use href="#logo-petit"/></svg></a></h1>
+  <nav aria-label="Vues"><a href="/" id="b-arbre">Arbre</a><a href="/ancetres" id="b-stats">Éventails</a><a href="/carte" id="b-carte" hidden>Carte</a><a href="/familles" id="b-noms">Familles</a><a href="/vies" id="b-vies" hidden>Vies</a><a href="/lien" id="b-lien">Lien</a><a href="/preuves" id="b-preuves">Preuves</a></nav>
+  <div class="ancre"><button type="button" id="b-depuis" class="bouton" aria-expanded="false" title="Voir la famille depuis une autre personne"><span>Vu depuis</span> <b id="depuis-nom"></b><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button><div id="depuis" class="volet" hidden></div></div>
+  <div class="recherche">
+    <input id="q" type="search" placeholder="Chercher une personne" aria-label="Chercher une personne" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" role="combobox" aria-expanded="false" aria-controls="resultats">
+    <kbd aria-hidden="true">/</kbd>
+    <div id="resultats" class="choix" role="listbox" hidden></div>
+  </div>
+  <button type="button" id="b-copier" aria-label="Copier le lien de cette vue" title="Copier le lien de cette vue"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.800 9.200a2.600 2.600 0 0 0 3.700 0l2.100-2.100a2.600 2.600 0 0 0-3.700-3.700l-1 1M9.200 6.800a2.600 2.600 0 0 0-3.700 0L3.400 8.900a2.600 2.600 0 0 0 3.700 3.700l1-1"/></svg></button>
+  <button type="button" id="b-theme" aria-label="Changer de thème"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.750a7.250 7.250 0 0 1 0 14.500z" fill="currentColor"/></svg></button>
+</header>
+<div id="bandeau">
+<div id="commun" hidden>
+  <div id="intitule"><!-- le titre de la vue : un seul paraît, selon la page (body[data-vue]) -->
+    <div class="sujet"><h2 id="titre"></h2><p id="sous"></p><p id="ordre" role="status" hidden>Mise en ordre des familles<i></i></p></div>
+    <div class="sujet-an"><h2><span></span></h2><p></p></div>
+    <div class="sujet-carte"><h2></h2><p></p></div>
+    <div class="sujet-page"><h2></h2><p></p></div>
+  </div>
+  <div class="ancre"><button type="button" id="b-qui" class="bouton" aria-expanded="false" aria-haspopup="dialog" aria-controls="p-qui"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 8a2.800 2.800 0 1 0 0-5.600 2.800 2.800 0 0 0 0 5.600ZM2.500 14c.500-3 2.700-4.500 5.500-4.500s5 1.500 5.500 4.500"/></svg><span><b>Qui</b><span></span></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button><div id="p-qui" class="volet" role="dialog" aria-label="Qui voit-on ?" tabindex="-1" hidden></div></div>
+  <div class="ancre"><button type="button" id="b-apparence" class="bouton" aria-expanded="false" aria-haspopup="dialog" aria-controls="p-apparence"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5h6M12 5h2M2 11h2M8 11h6M10 3.200a1.800 1.800 0 1 0 0 3.600 1.800 1.800 0 0 0 0-3.600ZM6 9.200a1.800 1.800 0 1 0 0 3.600 1.800 1.800 0 0 0 0-3.600Z"/></svg><b>Apparence</b><em hidden></em><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button><div id="p-apparence" class="volet" role="dialog" aria-label="Comment c’est dessiné ?" tabindex="-1" hidden></div></div>
+  <div id="pas" class="vues-pas" hidden></div><!-- « Précédent » quand la rangée des étiquettes est vide -->
+</div>
+<div id="vues" role="region" aria-label="Ce qui est affiché" hidden></div>
+</div>
+<main>
+  <div id="scene">
+    <canvas id="toile" tabindex="0" aria-label="Arbre de la famille. Utilisez la recherche ou les listes pour choisir une personne."></canvas>
+    <div class="zoom" role="group" aria-label="Zoom"><button type="button" id="z-plus" aria-label="Agrandir" title="Agrandir"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg></button><button type="button" id="z-moins" aria-label="Réduire" title="Réduire"><svg viewBox="0 0 16 16"><path d="M3 8h10"/></svg></button><button type="button" id="b-tout" aria-label="Tout voir" title="Tout voir"><svg viewBox="0 0 16 16"><path d="M2.500 6V2.500H6M10 2.500h3.500V6M13.500 10v3.500H10M6 13.500H2.500V10"/></svg></button><button type="button" id="z-moi" aria-label="Retrouver le point de départ" title="Retrouver le point de départ"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="4"/><path d="M8 1.500v3M8 11.500v3M1.500 8h3M11.500 8h3"/></svg></button></div>
+    <button type="button" id="b-vide" class="fort" hidden>Revenir à l’arbre</button>
+    <div id="legende" class="legende" hidden></div>
+  </div>
+  <aside id="cote" aria-live="polite"><div id="tirer" role="separator" aria-orientation="vertical" aria-label="Largeur de la colonne" tabindex="0" title="Tirer pour élargir"></div><button type="button" id="poignee" aria-label="Agrandir le panneau" aria-expanded="false"></button><div id="contenu"></div></aside>
+  <section id="ancetres" hidden aria-label="Ancêtres">
+    <canvas id="eventail" tabindex="0" aria-label="Éventail des ancêtres. Les flèches passent d’une génération à l’autre, Entrée déplie une branche." aria-describedby="an-texte"></canvas>
+    <div id="an-texte" class="vh"></div><p id="an-dit" class="vh" aria-live="polite"></p>
+    <div class="outils-an">
+      <div class="groupe deux-vues" role="group" aria-label="Vue des ancêtres"><button type="button" data-vers-eventail="page" aria-pressed="false" title="Le demi-cercle et les chiffres">Ensemble</button><button type="button" data-vers-eventail="libre" aria-pressed="true" title="Tout l’écran, sans limite">Exploration</button></div>
+    </div>
+    <p id="an-desc-etat" class="desc-etat" role="status" hidden></p>
+    <p id="an-mot" role="status" hidden></p>
+    <div id="legende-an" class="legende" role="region" aria-label="Légende des couleurs" hidden></div>
+    <div id="an-barre">
+      <div class="an-zoom" role="group" aria-label="Zoom"><button type="button" id="a-moins" aria-label="Réduire" title="Réduire"><svg viewBox="0 0 16 16"><path d="M3 8h10"/></svg></button><output id="a-pour">100 %</output><button type="button" id="a-plus" aria-label="Agrandir" title="Agrandir"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg></button><button type="button" id="a-tout" class="an-tout">Tout voir</button></div>
+    </div>
+  </section>
+  <section id="carte" hidden aria-label="Carte de la famille">
+    <div id="fond-carte"></div>
+    <canvas id="traits" aria-hidden="true"></canvas>
+    <canvas id="points" aria-hidden="true"></canvas>
+    <div class="outils-carte">
+    </div>
+    <div class="zoom zoom-carte" role="group" aria-label="Zoom"><button type="button" id="k-plus" aria-label="Agrandir" title="Agrandir"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg></button><button type="button" id="k-moins" aria-label="Réduire" title="Réduire"><svg viewBox="0 0 16 16"><path d="M3 8h10"/></svg></button><button type="button" id="k-tout" aria-label="Tout voir" title="Tout voir"><svg viewBox="0 0 16 16"><path d="M2.500 6V2.500H6M10 2.500h3.500V6M13.500 10v3.500H10M6 13.500H2.500V10"/></svg></button><button type="button" id="k-moi" aria-label="Retrouver le point de départ" title="Retrouver le point de départ"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="4"/><path d="M8 1.500v3M8 11.500v3M1.500 8h3M11.500 8h3"/></svg></button></div>
+    <div class="epoques arrete" role="group" aria-label="Époque">
+      <button type="button" id="b-jouer" aria-pressed="false" aria-label="Faire passer le temps"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="lire" d="M5 3.200v9.600L12.600 8z"/><path class="pause" d="M5 3.500v9M11 3.500v9"/></svg></button>
+      <output id="an-lu" for="an">Toutes les époques</output>
+      <div class="glissiere"><input type="range" id="an" min="0" max="1000" step="1" value="1000" aria-label="Année"><div class="graduations" aria-hidden="true"><i style="--u:0">1000</i><i style="--u:.21">1500</i><i style="--u:.427">1700</i><i style="--u:.6">1800</i><i style="--u:.8">1900</i><i style="--u:1">Auj.</i></div></div>
+      <button type="button" id="b-epoques" aria-label="Revenir à toutes les époques" title="Toutes les époques"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.500 4.500 7 7m0-7-7 7"/></svg></button>
+    </div>
+    <div id="legende-carte" class="legende" role="region" aria-label="Légende de la carte"></div>
+    <span class="osm">© OpenStreetMap</span>
+    <p id="carte-vide" hidden>Le fond de carte n’est pas installé.</p>
+  </section>
+  <canvas id="envol" hidden aria-hidden="true"></canvas>
+  <section id="noms" hidden></section>
+  <section id="vies" hidden></section>
+  <section id="stats" hidden></section>
+  <section id="lien" hidden></section>
+  <section id="preuves" hidden></section>
+  <div id="bulle" hidden></div>
+</main>
+<div id="bulle2" hidden></div>
+<div id="marques" class="volet" hidden></div>
+<dialog id="qui" aria-label="Qui êtes-vous ?"></dialog>
+<dialog id="visionneuse" aria-label="Document"></dialog>
+<script src="/famille.js"></script>
+<script src="/parente.js"></script>
+<script src="/monde.js"></script>
+<script src="/reperer.js"></script>
+<script src="/preuves.js"></script>
+<script src="/histoires.js"></script>
+<script src="/armes.js"></script>
+<script src="/chercher.js"></script>
+<script src="/chemins.js"></script>
+<script src="/chemins-vue.js"></script>
+<script src="/anniversaires.js"></script>
+<script src="/couleurs.js"></script>
+<script src="/app.js"></script>
+<script src="/vies.js"></script>
+<script src="/eventail.js"></script>
+<script src="/ancetres-calculs.js"></script>
+<script src="/descendance-calculs.js"></script>
+<script src="/vues.js"></script>
+<script src="/menu.js"></script>
+<script src="/envol.js"></script>
+<script src="/carte/calcul.js"></script>
+<script src="/carte/style.js"></script>
+<script src="/carte.js"></script>
+<script src="/maisons.js"></script>
+<script src="/titres.js"></script>
+<script src="/terres.js"></script>
+<script src="/regions.js"></script>
+<script src="/admin-controles.js"></script>
+<script src="/admin-visites.js"></script>
+<script src="/admin-ensemble.js"></script>
+<script src="/admin-valider.js"></script>
+<script src="/admin-donnees.js"></script>
+<script src="/legende-carte.js"></script>
+<script src="/selection.js"></script>
+<script src="/admin.js"></script>
+<script src="/photos.js"></script>
+<script src="/editer-calculs.js"></script>
+<script src="/editer.js"></script>
+<script src="/propositions.js"></script>
+<script src="/presence.js"></script>
+<script src="/liens.js"></script>
+<script src="/epoque.js"></script>
+<script src="/ancetres.js"></script>
+<script src="/ancetres-page.js"></script>
+<script src="/livre.js"></script>
+<script src="/installer.js"></script>
+<script src="/telephone.js"></script>
+<script src="/astuces.js"></script>
+<script src="/gestes-nom.js"></script>
+<script src="/filtres.js"></script>
+<script src="/celebres.js"></script>
+</body>
+</html>

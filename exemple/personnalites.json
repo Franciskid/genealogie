@@ -1,0 +1,86 @@
+{
+  "personnes": [
+    {
+      "id": "charles-moreau-1822",
+      "court": "Charles Moreau",
+      "rang": 1,
+      "domaine": "affaires",
+      "portrait": true,
+      "accroche": "Maître horloger, fondateur de l’atelier rue Nationale à Tours en 1850 (personnage fictif).",
+      "faits": [
+        [
+          "1850",
+          "Fonde l’atelier d’horlogerie de précision à Tours"
+        ],
+        [
+          "1867",
+          "Médaille d’argent à l’Exposition régionale de Tours"
+        ]
+      ]
+    },
+    {
+      "id": "alice-renaud-1887",
+      "court": "Alice Renaud",
+      "rang": 1,
+      "domaine": "lettres",
+      "portrait": true,
+      "accroche": "Cartographe maritime à La Rochelle, auteure d’un atlas des ports de l’Atlantique (personnage fictif).",
+      "faits": [
+        [
+          "1909",
+          "Grave les premières planches hydrographiques du pertuis d’Antioche"
+        ],
+        [
+          "1924",
+          "Mention d’hydrographie maritime"
+        ]
+      ]
+    },
+    {
+      "id": "henri-moreau-1878",
+      "court": "Henri Moreau",
+      "rang": 2,
+      "domaine": "affaires",
+      "portrait": true,
+      "accroche": "Horloger de précision, concepteur de régulateurs d’observatoire (personnage fictif).",
+      "faits": [
+        [
+          "1911",
+          "Médaille d’or d’horlogerie de précision"
+        ],
+        [
+          "1928",
+          "Équipe trois observatoires régionaux"
+        ]
+      ]
+    },
+    {
+      "id": "odette-blanc-1945",
+      "court": "Odette Blanc",
+      "rang": 2,
+      "domaine": "lettres",
+      "portrait": true,
+      "accroche": "Botaniste alpine, co-auteure de la Flore illustrée de Savoie (personnage fictif).",
+      "faits": [
+        [
+          "1974",
+          "Publie son premier herbier des massifs savoyards"
+        ],
+        [
+          "1988",
+          "Prix de botanique alpine"
+        ]
+      ]
+    }
+  ],
+  "familles": [
+    {
+      "nom": "Moreau",
+      "accroche": "Trois générations d’horlogers et d’ingénieurs entre Tours, Lyon et Annecy (fictif)."
+    },
+    {
+      "nom": "Lambert",
+      "accroche": "Armateurs, cartographes et libraires sur la façade atlantique (fictif)."
+    }
+  ]
+}

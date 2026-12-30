@@ -1,0 +1,1185 @@
+{
+  "recits": [
+    {
+      "id": "mariniers-de-loire",
+      "titre": "Les mariniers de la Loire à voile carrée",
+      "accroche": "D’Orléans à Saumur, trois générations de bateliers et charpentiers de marine sur le fleuve (récit fictif).",
+      "texte": "Au XVIIIe siècle, Mathurin Fontaine puis son fils Jacques remontent la Loire entre Saumur, Amboise et Orléans à bord de toues chargées de tuffeau, de vin et de bois.\n\nLes alliances avec les charpentiers de marine Perrin d’Orléans témoignent d’une solidarité fluviale qui relie les ports de Loire pendant près d’un siècle.",
+      "epoque": "1755 à 1840",
+      "lieux": [
+        "Amboise, Indre-et-Loire",
+        "Orléans, Loiret",
+        "Saumur, Maine-et-Loire"
+      ],
+      "personnes": [
+        {
+          "id": "mathurin-fontaine-1730",
+          "role": "Marinier de Loire"
+        },
+        {
+          "id": "jacques-fontaine-1764",
+          "role": "Batellier"
+        },
+        {
+          "id": "louis-fontaine-1797",
+          "role": "Fils, marinier"
+        },
+        {
+          "id": "renaud-perrin-1763",
+          "role": "Charpentier de marine"
+        }
+      ],
+      "confiance": "sure",
+      "sources": [
+        "ex-src-5"
+      ]
+    },
+    {
+      "id": "serruriers-horlogers-tours",
+      "titre": "Des compagnons serruriers aux horlogers de Tours",
+      "accroche": "Comment un atelier de serrurerie du XVIIIe siècle devient une maison d’horlogerie de précision (récit fictif).",
+      "texte": "Dès 1757, Jean Moreau puis Gabriel Moreau forgent des serrures à combinaison et des mécanismes d’horloges d’édifices à Tours.\n\nEn 1850, leur arrière-petit-fils Charles Moreau ouvre un atelier rue Nationale. Auguste puis Henri y conçoivent des régulateurs utilisés par les gares et les observatoires régionaux.",
+      "epoque": "1757 à 1952",
+      "lieux": [
+        "Tours, Indre-et-Loire",
+        "Lyon, Rhône"
+      ],
+      "personnes": [
+        {
+          "id": "jean-moreau-1728",
+          "role": "Compagnon serrurier"
+        },
+        {
+          "id": "gabriel-moreau-1762",
+          "role": "Maître serrurier"
+        },
+        {
+          "id": "julien-moreau-1793",
+          "role": "Serrurier horloger"
+        },
+        {
+          "id": "charles-moreau-1822",
+          "role": "Fondateur de l’atelier"
+        },
+        {
+          "id": "auguste-moreau-1850",
+          "role": "Horloger"
+        },
+        {
+          "id": "henri-moreau-1878",
+          "role": "Inventeur des régulateurs"
+        }
+      ],
+      "confiance": "sure",
+      "sources": [
+        "ex-src-1",
+        "ex-src-3"
+      ]
+    },
+    {
+      "id": "tonneliers-de-bourgogne",
+      "titre": "Futailles de chêne entre Dijon et Beaune",
+      "accroche": "Cinq générations de tonneliers et de vignerons dans la côte bourguignonne (récit fictif).",
+      "texte": "De Pierre Garnier en 1753 à Louis Garnier au début du XXe siècle, le travail du merrain rythme les saisons autour de Dijon et Beaune.\n\nLes alliances avec les faïenciers de Nevers et les vignerons Rousseau relient les coteaux de Côte-d’Or au val de Loire.",
+      "epoque": "1753 à 1920",
+      "lieux": [
+        "Dijon, Côte-d’Or",
+        "Beaune, Côte-d’Or",
+        "Nevers, Nièvre"
+      ],
+      "personnes": [
+        {
+          "id": "pierre-garnier-1724",
+          "role": "Tonnelier"
+        },
+        {
+          "id": "nicolas-garnier-1759",
+          "role": "Tonnelier"
+        },
+        {
+          "id": "antoine-garnier-1823",
+          "role": "Tonnelier"
+        },
+        {
+          "id": "victor-garnier-1852",
+          "role": "Maître tonnelier"
+        },
+        {
+          "id": "louis-garnier-1880",
+          "role": "Tonnelier"
+        }
+      ],
+      "confiance": "sure",
+      "sources": []
+    },
+    {
+      "id": "traversee-atlantique-lambert",
+      "titre": "Carnets de bord de Bordeaux à La Rochelle",
+      "accroche": "Les traversées commerciales de Marcel Lambert et les cartes gravées par Alice Renaud (récit fictif).",
+      "texte": "Issu d’une lignée de maîtres de barque bordelais et d’armateurs, Marcel Lambert consigne dans ses carnets les vents, les ports et les escales entre l’Atlantique et les Antilles.\n\nÀ terre, son épouse Alice Renaud, cartographe formée à La Rochelle, reporte ses relevés sur des planches gravées qui inspirent plus tard leur petite-fille restauratrice d’art.",
+      "epoque": "1823 à 1938",
+      "lieux": [
+        "Bordeaux, Gironde",
+        "La Rochelle, Charente-Maritime",
+        "Saint-Malo, Ille-et-Vilaine"
+      ],
+      "personnes": [
+        {
+          "id": "armand-lambert-1826",
+          "role": "Capitaine marchand"
+        },
+        {
+          "id": "jules-lambert-1855",
+          "role": "Armateur"
+        },
+        {
+          "id": "marcel-lambert-1883",
+          "role": "Capitaine au long cours"
+        },
+        {
+          "id": "alice-renaud-1887",
+          "role": "Cartographe"
+        },
+        {
+          "id": "emile-lambert-1908",
+          "role": "Fils, médecin"
+        }
+      ],
+      "confiance": "sure",
+      "sources": [
+        "ex-src-2"
+      ]
+    },
+    {
+      "id": "imprimerie-et-herbiers-savoie",
+      "titre": "Presses typographiques et herbiers alpins",
+      "accroche": "Entre Chambéry et Grenoble, une tradition familiale du livre, de la reliure et de la botanique (récit fictif).",
+      "texte": "Joseph Blanc installe une petite presse typographique à Chambéry en 1914. Son fils Robert et sa belle-fille Simone Laurent, relieuse originaire d’Annecy, impriment des ouvrages régionaux et des flores illustrées.\n\nLeur fille Odette Blanc prolonge cet héritage en devenant botaniste, tandis que son mari Pierre Martin parcourt les massifs voisins comme guide de haute montagne.",
+      "epoque": "1914 à 1985",
+      "lieux": [
+        "Chambéry, Savoie",
+        "Grenoble, Isère",
+        "Annecy, Haute-Savoie"
+      ],
+      "personnes": [
+        {
+          "id": "joseph-blanc-1888",
+          "role": "Typographe"
+        },
+        {
+          "id": "robert-blanc-1916",
+          "role": "Imprimeur"
+        },
+        {
+          "id": "simone-laurent-1920",
+          "role": "Relieuse"
+        },
+        {
+          "id": "odette-blanc-1945",
+          "role": "Botaniste"
+        },
+        {
+          "id": "pierre-martin-1942",
+          "role": "Guide de haute montagne"
+        }
+      ],
+      "confiance": "sure",
+      "sources": [
+        "ex-src-4"
+      ]
+    },
+    {
+      "id": "passerelles-du-rhone",
+      "titre": "Les passerelles métalliques d’après-guerre",
+      "accroche": "Le chantier lyonnais d’André Moreau et les concerts de Suzanne Garnier (récit fictif).",
+      "texte": "Installés à Lyon après leur mariage en 1934, André Moreau et Suzanne Garnier traversent la reconstruction des années 1950 entre chantiers d’ouvrages d’art et récitals de piano donnés au conservatoire municipal.",
+      "epoque": "1945 à 1965",
+      "lieux": [
+        "Lyon, Rhône"
+      ],
+      "personnes": [
+        {
+          "id": "andre-moreau-1906",
+          "role": "Ingénieur des ponts"
+        },
+        {
+          "id": "suzanne-garnier-1910",
+          "role": "Professeure de piano"
+        },
+        {
+          "id": "jacques-moreau-1936",
+          "role": "Fils"
+        }
+      ],
+      "confiance": "sure",
+      "sources": []
+    },
+    {
+      "id": "atelier-lutherie-annecy",
+      "titre": "Bois d’épicéa et atelier de lutherie",
+      "accroche": "Des montagnes de l’Isère au lac d’Annecy, la rencontre de la menuiserie, de la musique et du livre (récit fictif).",
+      "texte": "À la fin des années 1990, Nicolas Moreau installe son atelier de lutherie près du lac d’Annecy, utilisant des épicéas sélectionnés avec son beau-frère forestier en Isère, tandis que Sophie Martin fonde une petite maison d’édition indépendante.",
+      "epoque": "1994 à 2015",
+      "lieux": [
+        "Annecy, Haute-Savoie",
+        "Grenoble, Isère"
+      ],
+      "personnes": [
+        {
+          "id": "nicolas-moreau-1968",
+          "role": "Luthier"
+        },
+        {
+          "id": "sophie-martin-1970",
+          "role": "Éditrice"
+        },
+        {
+          "id": "david-martin-1968",
+          "role": "Ingénieur forestier"
+        }
+      ],
+      "confiance": "sure",
+      "sources": []
+    }
+  ],
+  "groupes": [
+    {
+      "cle": "artisanat",
+      "nom": "Artisanat & métiers d’art",
+      "phrase": "Serruriers, horlogers, verriers, tonneliers, luthiers, relieurs et imprimeurs."
+    },
+    {
+      "cle": "sciences",
+      "nom": "Sciences, médecine & ingénierie",
+      "phrase": "Ingénieurs, médecins, botanistes, biologistes, océanographes et chercheurs."
+    },
+    {
+      "cle": "mer",
+      "nom": "Mer, fleuves & montagne",
+      "phrase": "Mariniers de Loire, capitaines au long cours, hydrographes, navigateurs et guides."
+    },
+    {
+      "cle": "arts",
+      "nom": "Arts, enseignement & lettres",
+      "phrase": "Professeurs, musiciens, graveurs, libraires, journalistes et éditeurs."
+    },
+    {
+      "cle": "terre",
+      "nom": "Terre & terroirs",
+      "phrase": "Vignerons, meuniers, forestiers et paysagistes."
+    }
+  ],
+  "metiers": [
+    {
+      "id": "jean-moreau-1728",
+      "groupe": "artisanat",
+      "quoi": "Compagnon serrurier"
+    },
+    {
+      "id": "gabriel-moreau-1762",
+      "groupe": "artisanat",
+      "quoi": "Maître serrurier"
+    },
+    {
+      "id": "julien-moreau-1793",
+      "groupe": "artisanat",
+      "quoi": "Serrurier horloger"
+    },
+    {
+      "id": "charles-moreau-1822",
+      "groupe": "artisanat",
+      "quoi": "Maître horloger"
+    },
+    {
+      "id": "auguste-moreau-1850",
+      "groupe": "artisanat",
+      "quoi": "Horloger"
+    },
+    {
+      "id": "henri-moreau-1878",
+      "groupe": "artisanat",
+      "quoi": "Horloger de précision"
+    },
+    {
+      "id": "claude-lefevre-1726",
+      "groupe": "artisanat",
+      "quoi": "Verrier"
+    },
+    {
+      "id": "guillaume-lefevre-1761",
+      "groupe": "artisanat",
+      "quoi": "Maître verrier"
+    },
+    {
+      "id": "gustave-lefevre-1854",
+      "groupe": "artisanat",
+      "quoi": "Maître verrier"
+    },
+    {
+      "id": "pierre-garnier-1724",
+      "groupe": "artisanat",
+      "quoi": "Tonnelier"
+    },
+    {
+      "id": "victor-garnier-1852",
+      "groupe": "artisanat",
+      "quoi": "Maître tonnelier"
+    },
+    {
+      "id": "leon-morel-1827",
+      "groupe": "artisanat",
+      "quoi": "Maître faïencier"
+    },
+    {
+      "id": "etienne-martin-1858",
+      "groupe": "artisanat",
+      "quoi": "Maître gantier"
+    },
+    {
+      "id": "georges-martin-1914",
+      "groupe": "artisanat",
+      "quoi": "Menuisier"
+    },
+    {
+      "id": "joseph-blanc-1888",
+      "groupe": "artisanat",
+      "quoi": "Typographe"
+    },
+    {
+      "id": "robert-blanc-1916",
+      "groupe": "artisanat",
+      "quoi": "Imprimeur"
+    },
+    {
+      "id": "simone-laurent-1920",
+      "groupe": "artisanat",
+      "quoi": "Relieuse"
+    },
+    {
+      "id": "nicolas-moreau-1968",
+      "groupe": "artisanat",
+      "quoi": "Luthier"
+    },
+    {
+      "id": "arthur-blanc-1998",
+      "groupe": "artisanat",
+      "quoi": "Relieur d’art"
+    },
+    {
+      "id": "leon-arnaud-1859",
+      "groupe": "sciences",
+      "quoi": "Botaniste"
+    },
+    {
+      "id": "andre-moreau-1906",
+      "groupe": "sciences",
+      "quoi": "Ingénieur des ponts"
+    },
+    {
+      "id": "marguerite-moreau-1909",
+      "groupe": "sciences",
+      "quoi": "Pharmacienne"
+    },
+    {
+      "id": "emile-lambert-1908",
+      "groupe": "sciences",
+      "quoi": "Médecin"
+    },
+    {
+      "id": "odette-blanc-1945",
+      "groupe": "sciences",
+      "quoi": "Botaniste"
+    },
+    {
+      "id": "claire-moreau-1965",
+      "groupe": "sciences",
+      "quoi": "Biologiste"
+    },
+    {
+      "id": "julie-chevalier-1967",
+      "groupe": "sciences",
+      "quoi": "Chercheuse en climatologie"
+    },
+    {
+      "id": "camille-martin-1995",
+      "groupe": "sciences",
+      "quoi": "Médecin urgentiste"
+    },
+    {
+      "id": "ines-dubois-1997",
+      "groupe": "sciences",
+      "quoi": "Océanographe"
+    },
+    {
+      "id": "lucas-moreau-1996",
+      "groupe": "sciences",
+      "quoi": "Développeur cartographe"
+    },
+    {
+      "id": "mathurin-fontaine-1730",
+      "groupe": "mer",
+      "quoi": "Marinier de Loire"
+    },
+    {
+      "id": "jacques-fontaine-1764",
+      "groupe": "mer",
+      "quoi": "Batellier de Loire"
+    },
+    {
+      "id": "renaud-perrin-1763",
+      "groupe": "mer",
+      "quoi": "Charpentier de marine"
+    },
+    {
+      "id": "jacques-lambert-1764",
+      "groupe": "mer",
+      "quoi": "Maître de barque"
+    },
+    {
+      "id": "armand-lambert-1826",
+      "groupe": "mer",
+      "quoi": "Capitaine marchand"
+    },
+    {
+      "id": "jules-lambert-1855",
+      "groupe": "mer",
+      "quoi": "Armateur"
+    },
+    {
+      "id": "henri-renaud-1858",
+      "groupe": "mer",
+      "quoi": "Hydrographe"
+    },
+    {
+      "id": "marcel-lambert-1883",
+      "groupe": "mer",
+      "quoi": "Capitaine au long cours"
+    },
+    {
+      "id": "alice-renaud-1887",
+      "groupe": "mer",
+      "quoi": "Cartographe"
+    },
+    {
+      "id": "alain-chevalier-1938",
+      "groupe": "mer",
+      "quoi": "Navigateur"
+    },
+    {
+      "id": "pierre-martin-1942",
+      "groupe": "mer",
+      "quoi": "Guide de haute montagne"
+    },
+    {
+      "id": "romain-lambert-1994",
+      "groupe": "mer",
+      "quoi": "Architecte naval"
+    },
+    {
+      "id": "jacques-poirier-1831",
+      "groupe": "arts",
+      "quoi": "Graveur"
+    },
+    {
+      "id": "suzanne-garnier-1910",
+      "groupe": "arts",
+      "quoi": "Professeure de piano"
+    },
+    {
+      "id": "helene-duval-1912",
+      "groupe": "arts",
+      "quoi": "Libraire"
+    },
+    {
+      "id": "jacques-moreau-1936",
+      "groupe": "arts",
+      "quoi": "Professeur d’histoire"
+    },
+    {
+      "id": "colette-lambert-1939",
+      "groupe": "arts",
+      "quoi": "Restauratrice d’art"
+    },
+    {
+      "id": "sophie-martin-1970",
+      "groupe": "arts",
+      "quoi": "Éditrice"
+    },
+    {
+      "id": "chloe-legrand-1997",
+      "groupe": "arts",
+      "quoi": "Journaliste scientifique"
+    },
+    {
+      "id": "felix-rousseau-1825",
+      "groupe": "terre",
+      "quoi": "Vigneron"
+    },
+    {
+      "id": "edouard-rousseau-1855",
+      "groupe": "terre",
+      "quoi": "Vigneron"
+    },
+    {
+      "id": "david-martin-1968",
+      "groupe": "terre",
+      "quoi": "Ingénieur forestier"
+    },
+    {
+      "id": "emma-moreau-1999",
+      "groupe": "terre",
+      "quoi": "Architecte paysagiste"
+    }
+  ],
+  "honneurs": [
+    {
+      "id": "charles-moreau-1822",
+      "quoi": "Médaille d’argent de l’Exposition régionale de Tours (fictif)",
+      "famille": "Médaille",
+      "annee": "1867",
+      "confiance": "sure",
+      "sources": [
+        "ex-src-1"
+      ]
+    },
+    {
+      "id": "henri-moreau-1878",
+      "quoi": "Médaille d’or d’horlogerie de précision (fictif)",
+      "famille": "Médaille",
+      "annee": "1911",
+      "confiance": "sure",
+      "sources": [
+        "ex-src-1"
+      ]
+    },
+    {
+      "id": "alice-renaud-1887",
+      "quoi": "Mention d’hydrographie maritime (fictif)",
+      "famille": "Prix",
+      "annee": "1924",
+      "confiance": "sure",
+      "sources": [
+        "ex-src-2"
+      ]
+    },
+    {
+      "id": "andre-moreau-1906",
+      "quoi": "Prix d’ingénierie civile (fictif)",
+      "famille": "Prix",
+      "annee": "1956",
+      "confiance": "sure",
+      "sources": []
+    },
+    {
+      "id": "robert-blanc-1916",
+      "quoi": "Prix régional du livre illustré (fictif)",
+      "famille": "Prix",
+      "annee": "1963",
+      "confiance": "sure",
+      "sources": [
+        "ex-src-4"
+      ]
+    },
+    {
+      "id": "odette-blanc-1945",
+      "quoi": "Prix de botanique alpine (fictif)",
+      "famille": "Prix",
+      "annee": "1988",
+      "confiance": "sure",
+      "sources": []
+    },
+    {
+      "id": "julie-chevalier-1967",
+      "quoi": "Médaille de recherche climatique (fictif)",
+      "famille": "Médaille",
+      "annee": "2018",
+      "confiance": "sure",
+      "sources": []
+    }
+  ],
+  "points": {
+    "Tours, Indre-et-Loire": [
+      47.3941,
+      0.6848
+    ],
+    "Amboise, Indre-et-Loire": [
+      47.4128,
+      0.9827
+    ],
+    "Chinon, Indre-et-Loire": [
+      47.1669,
+      0.2428
+    ],
+    "Blois, Loir-et-Cher": [
+      47.5861,
+      1.3359
+    ],
+    "Vendôme, Loir-et-Cher": [
+      47.7927,
+      1.0664
+    ],
+    "Orléans, Loiret": [
+      47.9029,
+      1.9093
+    ],
+    "Bourges, Cher": [
+      47.081,
+      2.3988
+    ],
+    "Angers, Maine-et-Loire": [
+      47.4784,
+      -0.5632
+    ],
+    "Saumur, Maine-et-Loire": [
+      47.26,
+      -0.0769
+    ],
+    "Le Mans, Sarthe": [
+      48.0061,
+      0.1996
+    ],
+    "Nantes, Loire-Atlantique": [
+      47.2184,
+      -1.5536
+    ],
+    "Rennes, Ille-et-Vilaine": [
+      48.1173,
+      -1.6778
+    ],
+    "Saint-Malo, Ille-et-Vilaine": [
+      48.6493,
+      -2.0257
+    ],
+    "Brest, Finistère": [
+      48.3904,
+      -4.4861
+    ],
+    "Dijon, Côte-d’Or": [
+      47.322,
+      5.0415
+    ],
+    "Beaune, Côte-d’Or": [
+      47.026,
+      4.84
+    ],
+    "Nevers, Nièvre": [
+      46.9896,
+      3.159
+    ],
+    "Besançon, Doubs": [
+      47.2378,
+      6.0241
+    ],
+    "Lyon, Rhône": [
+      45.764,
+      4.8357
+    ],
+    "Annecy, Haute-Savoie": [
+      45.8992,
+      6.1294
+    ],
+    "Chambéry, Savoie": [
+      45.5646,
+      5.9178
+    ],
+    "Grenoble, Isère": [
+      45.1885,
+      5.7245
+    ],
+    "Valence, Drôme": [
+      44.9334,
+      4.8924
+    ],
+    "Clermont-Ferrand, Puy-de-Dôme": [
+      45.7772,
+      3.087
+    ],
+    "Bordeaux, Gironde": [
+      44.8378,
+      -0.5792
+    ],
+    "La Rochelle, Charente-Maritime": [
+      46.1603,
+      -1.1511
+    ],
+    "Poitiers, Vienne": [
+      46.5802,
+      0.3404
+    ],
+    "Limoges, Haute-Vienne": [
+      45.8336,
+      1.2611
+    ],
+    "Pau, Pyrénées-Atlantiques": [
+      43.2951,
+      -0.3708
+    ],
+    "Toulouse, Haute-Garonne": [
+      43.6047,
+      1.4442
+    ],
+    "Montpellier, Hérault": [
+      43.6108,
+      3.8767
+    ],
+    "Nîmes, Gard": [
+      43.8367,
+      4.3601
+    ],
+    "Marseille, Bouches-du-Rhône": [
+      43.2965,
+      5.3698
+    ],
+    "Avignon, Vaucluse": [
+      43.9493,
+      4.8055
+    ],
+    "Gap, Hautes-Alpes": [
+      44.5596,
+      6.0798
+    ],
+    "Strasbourg, Bas-Rhin": [
+      48.5734,
+      7.7521
+    ],
+    "Colmar, Haut-Rhin": [
+      48.0794,
+      7.3585
+    ],
+    "Paris": [
+      48.8566,
+      2.3522
+    ]
+  },
+  "maisons": [
+    {
+      "id": "atelier-tours",
+      "nom": "Maison de l’Horlogerie de la rue Nationale",
+      "commune": "Tours",
+      "departement": "Indre-et-Loire",
+      "pays": "France",
+      "lat": 47.3936,
+      "lon": 0.6868,
+      "epoque": "XVIIIe–XXe siècle",
+      "precision": "batiment",
+      "confiance": "sure",
+      "accroche": "L’atelier tourangeau où trois générations de Moreau ont réglé les pendules publiques (exemple fictif).",
+      "histoire": "Construite en tuffeau au cœur de Tours, cette maison abrite dès 1850 l’atelier fondé par Charles Moreau.\n\nSon fils Auguste puis son petit-fils Henri y conçoivent des régulateurs d’observatoire jusqu’aux années 1950.",
+      "arrivee": "Achetée par Charles Moreau en 1850 pour ouvrir son atelier",
+      "depart": "Vendue en 1954 après le décès d’Henri Moreau",
+      "aujourdhui": {
+        "qui": "Librairie et galerie d’art (fictif)",
+        "depuis": "1982",
+        "etat": "habité",
+        "visite": "partielle"
+      },
+      "cousins": {
+        "statut": "non"
+      },
+      "personnes": [
+        {
+          "id": "charles-moreau-1822",
+          "role": "Fondateur de l’atelier",
+          "lien": "propriétaire",
+          "debut": 1850,
+          "fin": 1896
+        },
+        {
+          "id": "auguste-moreau-1850",
+          "role": "Horloger",
+          "lien": "héritage",
+          "debut": 1876,
+          "fin": 1924
+        },
+        {
+          "id": "henri-moreau-1878",
+          "role": "Horloger de précision",
+          "lien": "héritage",
+          "debut": 1904,
+          "fin": 1952
+        },
+        {
+          "id": "andre-moreau-1906",
+          "role": "Enfance à Tours",
+          "lien": "naissance",
+          "debut": 1906,
+          "fin": 1930
+        }
+      ],
+      "passages": [
+        {
+          "date": "1850",
+          "comment": "achat",
+          "a": [
+            {
+              "id": "charles-moreau-1822"
+            }
+          ],
+          "texte": "Ouverture de l’atelier rue Nationale.",
+          "confiance": "sure"
+        },
+        {
+          "date": "1896",
+          "comment": "héritage",
+          "de": [
+            {
+              "id": "charles-moreau-1822"
+            }
+          ],
+          "a": [
+            {
+              "id": "auguste-moreau-1850"
+            }
+          ],
+          "confiance": "sure"
+        },
+        {
+          "date": "1924",
+          "comment": "héritage",
+          "de": [
+            {
+              "id": "auguste-moreau-1850"
+            }
+          ],
+          "a": [
+            {
+              "id": "henri-moreau-1878"
+            }
+          ],
+          "confiance": "sure"
+        }
+      ],
+      "photos": [
+        {
+          "fichier": "atelier-tours.jpg",
+          "largeur": 960,
+          "hauteur": 640,
+          "legende": "Façade de l’atelier fictif à Tours (illustration de démonstration)"
+        }
+      ],
+      "sources": [
+        "ex-src-1"
+      ]
+    },
+    {
+      "id": "maison-rochelle",
+      "nom": "Maison du Quai des Armateurs",
+      "commune": "La Rochelle",
+      "departement": "Charente-Maritime",
+      "pays": "France",
+      "lat": 46.1588,
+      "lon": -1.1525,
+      "epoque": "XVIIIe siècle",
+      "precision": "batiment",
+      "confiance": "sure",
+      "accroche": "Demeure portuaire des cartographes Renaud et des libraires maritimes Lambert (exemple fictif).",
+      "histoire": "Édifiée en pierre blanche près du vieux port, cette maison abrite les tables à cartes d’Henri Renaud puis de sa fille Alice Renaud.\n\nReprise par Bernard Lambert en 1965, elle accueille toujours la librairie maritime familiale.",
+      "arrivee": "Construite pour la famille Renaud vers 1828",
+      "aujourdhui": {
+        "qui": "Olivier Lambert et sa famille (fictif)",
+        "depuis": "1995",
+        "etat": "habité",
+        "visite": "oui"
+      },
+      "cousins": {
+        "statut": "cousins",
+        "par": "olivier-lambert-1966",
+        "explication": "Restée dans la branche Lambert à La Rochelle."
+      },
+      "personnes": [
+        {
+          "id": "nicolas-renaud-1828",
+          "role": "Pilote de port",
+          "lien": "propriétaire",
+          "debut": 1828,
+          "fin": 1899
+        },
+        {
+          "id": "henri-renaud-1858",
+          "role": "Hydrographe",
+          "lien": "héritage",
+          "debut": 1858,
+          "fin": 1933
+        },
+        {
+          "id": "alice-renaud-1887",
+          "role": "Cartographe",
+          "lien": "naissance",
+          "debut": 1887,
+          "fin": 1938
+        },
+        {
+          "id": "bernard-lambert-1942",
+          "role": "Libraire maritime",
+          "lien": "héritage",
+          "debut": 1965,
+          "fin": 2021
+        },
+        {
+          "id": "olivier-lambert-1966",
+          "role": "Libraire",
+          "lien": "propriétaire",
+          "debut": 1995
+        }
+      ],
+      "passages": [
+        {
+          "date": "1858",
+          "comment": "héritage",
+          "de": [
+            {
+              "id": "nicolas-renaud-1828"
+            }
+          ],
+          "a": [
+            {
+              "id": "henri-renaud-1858"
+            }
+          ],
+          "confiance": "sure"
+        },
+        {
+          "date": "1965",
+          "comment": "héritage",
+          "de": [
+            {
+              "id": "alice-renaud-1887"
+            }
+          ],
+          "a": [
+            {
+              "id": "bernard-lambert-1942"
+            }
+          ],
+          "confiance": "sure"
+        },
+        {
+          "date": "2021",
+          "comment": "héritage",
+          "de": [
+            {
+              "id": "bernard-lambert-1942"
+            }
+          ],
+          "a": [
+            {
+              "id": "olivier-lambert-1966"
+            }
+          ],
+          "confiance": "sure"
+        }
+      ],
+      "photos": [
+        {
+          "fichier": "maison-rochelle.jpg",
+          "largeur": 960,
+          "hauteur": 640,
+          "legende": "Maison portuaire fictive à La Rochelle (illustration de démonstration)"
+        }
+      ],
+      "sources": [
+        "ex-src-2"
+      ]
+    },
+    {
+      "id": "chalet-annecy",
+      "nom": "Chalet des Cèdres",
+      "commune": "Annecy",
+      "departement": "Haute-Savoie",
+      "pays": "France",
+      "lat": 45.8992,
+      "lon": 6.142,
+      "epoque": "XXe siècle",
+      "precision": "batiment",
+      "confiance": "sure",
+      "accroche": "Chalet savoyard au-dessus du lac, partagé entre l’atelier de lutherie et l’herbier alpin (exemple fictif).",
+      "histoire": "Acquis par Jacques Moreau et Colette Lambert à la fin des années 1960, ce chalet en pierre et mélèze devient le point de ralliement des réunions familiales entre les Alpes et la Touraine.",
+      "arrivee": "Acquis par Jacques Moreau en 1968",
+      "aujourdhui": {
+        "qui": "Famille Moreau (fictif)",
+        "depuis": "1968",
+        "etat": "habité",
+        "visite": "non"
+      },
+      "cousins": {
+        "statut": "famille",
+        "par": "nicolas-moreau-1968",
+        "explication": "Toujours habité par Nicolas Moreau et Sophie Martin."
+      },
+      "personnes": [
+        {
+          "id": "jacques-moreau-1936",
+          "role": "Professeur d’histoire",
+          "lien": "propriétaire",
+          "debut": 1968,
+          "fin": 2019
+        },
+        {
+          "id": "colette-lambert-1939",
+          "role": "Restauratrice d’art",
+          "lien": "propriétaire",
+          "debut": 1968
+        },
+        {
+          "id": "nicolas-moreau-1968",
+          "role": "Luthier",
+          "lien": "habite",
+          "debut": 1994
+        },
+        {
+          "id": "sophie-martin-1970",
+          "role": "Éditrice",
+          "lien": "habite",
+          "debut": 1994
+        },
+        {
+          "id": "lucas-moreau-1996",
+          "role": "Enfance",
+          "lien": "naissance",
+          "debut": 1996
+        }
+      ],
+      "passages": [
+        {
+          "date": "1968",
+          "comment": "achat",
+          "a": [
+            {
+              "id": "jacques-moreau-1936"
+            },
+            {
+              "id": "colette-lambert-1939"
+            }
+          ],
+          "confiance": "sure"
+        },
+        {
+          "date": "1994",
+          "comment": "mariage",
+          "de": [
+            {
+              "id": "jacques-moreau-1936"
+            }
+          ],
+          "a": [
+            {
+              "id": "nicolas-moreau-1968"
+            }
+          ],
+          "texte": "Installation de l’atelier de lutherie au rez-de-jardin.",
+          "confiance": "sure"
+        }
+      ],
+      "photos": [
+        {
+          "fichier": "chalet-annecy.jpg",
+          "largeur": 960,
+          "hauteur": 640,
+          "legende": "Chalet alpin fictif près d’Annecy (illustration de démonstration)"
+        }
+      ],
+      "sources": []
+    },
+    {
+      "id": "clos-beaune",
+      "nom": "Clos des Tonneliers",
+      "commune": "Beaune",
+      "departement": "Côte-d’Or",
+      "pays": "France",
+      "lat": 47.026,
+      "lon": 4.84,
+      "epoque": "XVIIIe–XIXe siècle",
+      "precision": "batiment",
+      "confiance": "sure",
+      "accroche": "Cour pavée et tonnellerie bourguignonne des lignées Garnier et Rousseau (exemple fictif).",
+      "histoire": "Autour d’une cour à porche de pierre couverte de tuiles vernissées, les Garnier et les Rousseau assemblent fûts et vendanges pendant près de deux siècles.",
+      "arrivee": "Bail puis achat par Antoine Bouchard en 1792",
+      "depart": "Cédé en 1967 au décès de Claire Rousseau",
+      "aujourdhui": {
+        "qui": "Domaine viticole indépendant (fictif)",
+        "depuis": "1967",
+        "etat": "domaine viticole",
+        "visite": "oui"
+      },
+      "cousins": {
+        "statut": "non"
+      },
+      "personnes": [
+        {
+          "id": "antoine-bouchard-1764",
+          "role": "Vigneron",
+          "lien": "propriétaire",
+          "debut": 1792,
+          "fin": 1837
+        },
+        {
+          "id": "felix-rousseau-1825",
+          "role": "Vigneron",
+          "lien": "héritage",
+          "debut": 1852,
+          "fin": 1897
+        },
+        {
+          "id": "edouard-rousseau-1855",
+          "role": "Vigneron",
+          "lien": "héritage",
+          "debut": 1882,
+          "fin": 1929
+        },
+        {
+          "id": "louis-garnier-1880",
+          "role": "Tonnelier",
+          "lien": "mariage",
+          "debut": 1908,
+          "fin": 1958
+        },
+        {
+          "id": "claire-rousseau-1884",
+          "role": "Vigneronne",
+          "lien": "héritage",
+          "debut": 1908,
+          "fin": 1967
+        }
+      ],
+      "passages": [
+        {
+          "date": "1792",
+          "comment": "achat",
+          "a": [
+            {
+              "id": "antoine-bouchard-1764"
+            }
+          ],
+          "confiance": "sure"
+        },
+        {
+          "date": "1908",
+          "comment": "mariage",
+          "de": [
+            {
+              "id": "edouard-rousseau-1855"
+            }
+          ],
+          "a": [
+            {
+              "id": "louis-garnier-1880"
+            },
+            {
+              "id": "claire-rousseau-1884"
+            }
+          ],
+          "confiance": "sure"
+        }
+      ],
+      "photos": [
+        {
+          "fichier": "clos-beaune.jpg",
+          "largeur": 960,
+          "hauteur": 640,
+          "legende": "Cour bourguignonne fictive près de Beaune (illustration de démonstration)"
+        }
+      ],
+      "sources": []
+    }
+  ]
+}

@@ -1,0 +1,172 @@
+/* Le livre et l'affiche : le panneau, l'aperçu, puis la page imprimée, en millimètres et en points. */
+@font-face { font-family: 'Garamond Livre'; src: url('/vendor/EBGaramond.woff2') format('woff2'); font-weight: 400 600; font-display: block; }
+@font-face { font-family: 'Garamond Livre'; src: url('/vendor/EBGaramond-Italic.woff2') format('woff2'); font-style: italic; font-weight: 400; font-display: block; }
+
+#imprimer button, #apercu .lv-barre button { text-align: center; }
+#imprimer { width: min(420px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); padding: 0; border: 1px solid var(--trait2); border-radius: 14px; background: var(--carte); color: var(--texte); box-shadow: 0 18px 60px rgba(0, 0, 0, .28); }
+#imprimer::backdrop { background: rgba(0, 0, 0, .35); }
+#imprimer form { padding: 18px 20px 20px; }
+#imprimer header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+#imprimer h2 { margin: 0; font-size: 18px; }
+#imprimer header button { width: var(--h); height: var(--h); border: 0; border-radius: 8px; background: none; color: var(--doux); font-size: 22px; cursor: pointer; }
+#imprimer h3 { margin: 16px 0 6px; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--doux); }
+#imprimer .qui-l { margin: 2px 0 14px; color: var(--doux); }
+.choix-l { display: flex; gap: 4px; padding: 3px; border: 1px solid var(--trait2); border-radius: 10px; margin-top: 6px; }
+.choix-l button { flex: 1; min-height: 32px; border: 0; border-radius: 7px; background: none; color: inherit; font: inherit; font-size: 14px; cursor: pointer; white-space: nowrap; }
+.choix-l button[aria-pressed="true"] { background: var(--texte); color: var(--fond); }
+.generations { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+.generations span { flex: 1; }
+.generations button { width: var(--h); height: var(--h); border: 1px solid var(--trait2); border-radius: 8px; background: none; color: inherit; font-size: 18px; cursor: pointer; }
+.generations button:disabled { opacity: .35; cursor: default; }
+.generations output { min-width: 2.2em; text-align: center; font-variant-numeric: tabular-nums; }
+.coches { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 12px; }
+.lv-coche { display: flex; align-items: center; gap: 8px; min-height: 32px; cursor: pointer; }
+.lv-coche input { width: 17px; height: 17px; accent-color: var(--texte); }
+#imprimer footer { margin-top: 18px; }
+#imprimer .principal, #apercu .principal { border: 0; background: var(--texte); color: var(--fond); }
+#imprimer .principal { width: 100%; min-height: 44px; border-radius: 10px; font: 600 15px var(--police); cursor: pointer; }
+
+#apercu { position: fixed; inset: 0; z-index: 200; display: grid; grid-template-rows: auto minmax(0, 1fr); background: var(--fond); color: var(--texte); }
+#apercu[hidden] { display: none; }
+#apercu .lv-barre { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 16px; border-bottom: 1px solid var(--trait2); background: var(--carte); }
+#apercu .lv-barre > div { flex: 1; min-width: 200px; }
+#apercu .lv-barre p { margin: 0; }
+#apercu .aide { font-size: 13px; color: var(--doux); }
+#apercu .alerte { font-size: 14px; }
+#apercu .lv-barre button { min-height: var(--h); padding: 0 14px; border: 1px solid var(--trait2); border-radius: 8px; background: none; color: inherit; font: inherit; font-size: 14px; cursor: pointer; }
+#apercu .lv-barre .principal { border-color: var(--texte); background: var(--texte); color: var(--fond); }
+#apercu .lv-barre button:disabled { opacity: .4; cursor: default; }
+#apercu .pages { overflow: auto; display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 16px; }
+#apercu .pages.doubles { display: grid; grid-template-columns: auto auto; justify-content: center; align-content: start; gap: 18px 2px; }
+#apercu .pages.doubles > .feuille:first-child { grid-column: 2; }
+#apercu .feuille { zoom: var(--k, 1); flex: none; box-shadow: 0 2px 14px rgba(0, 0, 0, .22); }
+@media (pointer: coarse) { .choix-l button, .lv-coche, .generations button, #imprimer header button, #apercu .lv-barre button { min-height: 44px; } .generations button, #imprimer header button { min-width: 44px; } }
+
+/* La page : de l'encre sur du papier, quel que soit le thème de l'application. */
+.feuille, .banc { --encre: #1d1a16; --pale: #5f574c; --filet: #9d9283; --accent-l: var(--encre-accent, #6d1f26); }
+.feuille { position: relative; box-sizing: border-box; overflow: hidden; background: #fff; color: var(--encre); }
+.ivoire .feuille { background: #f9f5ea; }
+.banc { position: absolute; left: -10000px; top: 0; visibility: hidden; }
+.feuille.livre, .banc.livre { font-family: 'Garamond Livre', 'EB Garamond', Garamond, 'Hoefler Text', Baskerville, Georgia, serif; font-size: 10.400pt; line-height: 1.32; font-variant-numeric: oldstyle-nums proportional-nums; font-kerning: normal; hyphens: auto; -webkit-font-smoothing: auto; text-align: left; }
+.feuille.livre.f-A4, .banc.livre.f-A4 { font-size: 11.600pt; }
+.livre :where(p, h1, h2, h3, h4, dl, dd) { margin: 0; padding: 0; font-weight: 400; }
+.morceau { display: flow-root; }
+.livre h1, .livre h2, .livre h3, .livre h4 { display: block; border: 0; background: none; text-transform: none; color: inherit; }
+.livre .contenu { height: 100%; }
+.livre .folio { position: absolute; left: 0; right: 0; bottom: 8mm; text-align: center; font-size: .92em; color: var(--pale); }
+.livre.f-A4 .folio { bottom: 13mm; }
+.livre .courante { position: absolute; top: 9mm; left: 0; right: 0; text-align: center; font-variant-caps: all-small-caps; letter-spacing: .12em; font-size: .95em; color: var(--pale); white-space: nowrap; }
+.livre.f-A4 .courante { top: 14mm; }
+.livre .lv-nom { font-variant-caps: small-caps; letter-spacing: .03em; }
+.livre .fleuron { display: block; width: 30mm; height: 2.500mm; margin: 0 auto; color: var(--accent-l); }
+.livre h1 { font-size: 27pt; line-height: 1.12; letter-spacing: .07em; font-variant-caps: small-caps; text-align: center; hyphens: manual; text-wrap: balance; }
+.livre h2 { font-size: 15.500pt; line-height: 1.2; letter-spacing: .05em; font-variant-caps: small-caps; text-align: center; hyphens: manual; text-wrap: balance; }
+.livre.f-A4 h1 { font-size: 36pt; }
+.livre.f-A4 h2 { font-size: 19pt; }
+.livre .surtitre { text-align: center; font-style: italic; color: var(--accent-l); margin-bottom: 1mm; }
+
+.couverture { height: 100%; }
+.feuille.livre .morceau:has(> .couverture), .feuille.livre .morceau:has(> .faux-titre), .feuille.livre .morceau:has(> .lv-tableau) { height: 100%; }
+.couverture .cadre { box-sizing: border-box; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; border: .7pt solid var(--encre); outline: .3pt solid var(--encre); outline-offset: -1.600mm; padding: 10mm 7mm; }
+.couverture .ecu-l { width: 30mm; height: 38mm; object-fit: contain; margin-bottom: 9mm; }
+.couverture .lv-maison { font-variant-caps: all-small-caps; letter-spacing: .34em; color: var(--pale); margin-bottom: 3mm; }
+.couverture .fleuron { margin: 6mm auto; }
+.couverture .sous { font-style: italic; font-size: 14pt; text-align: center; text-wrap: balance; }
+.couverture .lv-date { margin-top: auto; letter-spacing: .14em; }
+.couverture .sans-armes { height: 8mm; }
+.f-A4 .couverture .ecu-l { width: 42mm; height: 54mm; }
+.f-A4 .couverture .sous { font-size: 18pt; }
+.faux-titre { padding-top: 30%; }
+.faux-titre h1 { font-size: 20pt; }
+
+.section { padding: 5mm 0 5mm; }
+.section .fleuron { margin-top: 2.500mm; }
+.morceau:first-child .section { padding-top: 2mm; }
+.lv-chapeau { font-style: italic; font-size: 1.12em; line-height: 1.4; text-align: center; text-wrap: balance; padding: 0 5mm 4mm; }
+.prose { text-align: justify; padding-bottom: 2.200mm; text-indent: 1.4em; }
+.prose em, .lv-recit h4 { font-style: italic; }
+
+.lv-tableau { height: 100%; display: flex; flex-direction: column; }
+.tete-t { padding-bottom: 4mm; }
+.lv-tableau h2 { font-size: 12.500pt; }
+.arbre-t { position: relative; flex: 1; min-height: 0; }
+.arbre-t svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.arbre-t path { fill: none; stroke: var(--filet); stroke-width: .5pt; vector-effect: non-scaling-stroke; }
+.arbre-t .case { position: absolute; box-sizing: border-box; transform: translateY(-50%); line-height: 1.12; font-size: 8.400pt; hyphens: manual; }
+.f-A4 .arbre-t .case { font-size: 9.600pt; }
+.arbre-t .case i { font-style: normal; font-size: .9em; color: var(--accent-l); }
+.arbre-t .case p { padding: .3mm 0; }
+.arbre-t .case .pre, .arbre-t .case .lv-nom { display: block; }
+.arbre-t .case small { display: block; font-size: .88em; color: var(--pale); }
+.arbre-t .g3 { line-height: 1.04; font-size: 7.600pt; }
+.arbre-t .g3 .pre, .arbre-t .g3 .lv-nom { display: inline; }
+
+.renvoi { font-style: italic; color: var(--pale); white-space: nowrap; }
+.renvoi b { font-weight: 400; font-style: normal; }
+.lv-couple { position: relative; padding: 3mm 0 1mm; border-top: .3pt solid var(--filet); }
+.section + .lv-couple, .morceau:first-child .lv-couple { border-top: 0; }
+.personne { display: grid; grid-template-columns: 11mm minmax(0, 1fr); column-gap: 1.500mm; padding-bottom: 1.600mm; }
+.f-A4 .personne { grid-template-columns: 14mm minmax(0, 1fr); }
+.personne .sosa { grid-column: 1; font-size: 1.35em; line-height: 1.05; color: var(--accent-l); font-variant-numeric: lining-nums; overflow-wrap: anywhere; hyphens: none; }
+.personne .lv-corps { grid-column: 2; display: flow-root; }
+.personne h3 { font-size: 1.18em; line-height: 1.18; hyphens: manual; }
+.personne p { text-align: left; }
+.metier { font-style: italic; }
+.filiation { font-size: .9em; color: var(--pale); }
+.notes { font-size: .58em; line-height: 0; color: var(--pale); margin-left: .25em; font-variant-numeric: lining-nums; }
+.portrait-l { float: right; width: 20mm; height: 25mm; object-fit: cover; margin: .5mm 0 1.500mm 3mm; padding: .7mm; border: .4pt solid var(--filet); }
+.f-A4 .portrait-l { width: 27mm; height: 34mm; }
+.lv-couple .ecu-l { float: right; width: 11mm; height: 14mm; object-fit: contain; margin: .5mm 0 1mm 3mm; }
+.deja { padding: 1.500mm 0; color: var(--pale); }
+.deja .sosa { color: var(--accent-l); margin-right: .6em; font-variant-numeric: lining-nums; }
+.mariage { font-style: italic; padding: 0 0 1.600mm 12.500mm; }
+.f-A4 .mariage { padding-left: 15.500mm; }
+.conjoint .mariage { padding-bottom: .5mm; }
+.enfants-t { padding: .5mm 0 .8mm 12.500mm; font-variant-caps: all-small-caps; letter-spacing: .14em; color: var(--accent-l); }
+.enfant { display: grid; grid-template-columns: 7mm minmax(0, 1fr); column-gap: 2mm; padding: 0 0 .6mm 12.500mm; font-size: .95em; }
+.f-A4 .enfants-t, .f-A4 .enfant { padding-left: 15.500mm; }
+.enfant .lv-rang { text-align: right; font-variant-caps: small-caps; color: var(--pale); }
+.enfant .direct { font-variant-numeric: lining-nums; color: var(--accent-l); }
+.abo { font-weight: 400; color: var(--accent-l); margin-right: .2em; }
+.ans { white-space: nowrap; }
+.aboville .personne { display: block; }
+.aboville .personne .sosa { float: left; margin-right: .45em; font-size: 1.18em; line-height: 1.18; }
+.aboville .mariage, .aboville .enfants-t { padding-left: 0; }
+.aboville ~ .enfant { padding-left: 0; }
+.lv-recit { padding: 2mm 0 1.500mm 12.500mm; font-size: .96em; }
+.f-A4 .lv-recit { padding-left: 15.500mm; }
+.lv-recit p { text-align: justify; }
+.lv-recit .de-qui { font-style: italic; color: var(--pale); text-align: left; }
+.lv-recit dl { display: grid; grid-template-columns: 11mm 1fr; gap: 0 2mm; padding-top: 1mm; }
+
+.index { columns: 2; column-gap: 7mm; font-size: .86em; line-height: 1.28; }
+.index .ix-l { font-size: 1.3em; color: var(--accent-l); padding: 1.500mm 0 .5mm; break-after: avoid; }
+.index .ix { padding-left: 3mm; text-indent: -3mm; break-inside: avoid; hyphens: manual; }
+.index small { color: var(--pale); font-size: .92em; }
+.index .folios { margin-left: .5em; font-variant-numeric: oldstyle-nums tabular-nums; }
+.source { display: grid; grid-template-columns: 8mm minmax(0, 1fr); font-size: .86em; line-height: 1.3; padding-bottom: 1mm; overflow-wrap: anywhere; }
+.source span { font-variant-numeric: lining-nums; }
+.source.lv-sans { display: block; padding-left: 4mm; text-indent: -4mm; }
+.acheve { padding: 12mm 0 0; text-align: center; font-style: italic; color: var(--pale); }
+.acheve .fleuron { margin-bottom: 4mm; }
+
+.affiche-p { padding: 0; }
+svg.affiche { display: block; width: 100%; height: 100%; font-family: 'Garamond Livre', 'EB Garamond', Garamond, 'Hoefler Text', Baskerville, Georgia, serif; fill: var(--encre); font-variant-numeric: oldstyle-nums; text-rendering: geometricPrecision; }
+.affiche .lv-titre { font-weight: 500; }
+.affiche .lv-doux { fill: var(--pale); }
+.affiche .accent { color: var(--accent-l); }
+.affiche .filet { fill: none; stroke: var(--encre); }
+.affiche path.filet { stroke: var(--filet); }
+.affiche .case { fill: none; stroke: var(--filet); }
+.affiche .case.paternel { fill: color-mix(in srgb, var(--accent-l) 4%, transparent); }
+.affiche .case.vide { fill: none; stroke: color-mix(in srgb, var(--filet) 45%, transparent); }
+
+@media print {
+  html, body.avec-apercu { display: block; height: auto; min-height: 0; margin: 0; padding: 0; overflow: visible; background: none; }
+  body.avec-apercu > *:not(#apercu) { display: none !important; }
+  body.avec-apercu #apercu { position: static; display: block; background: none; }
+  body.avec-apercu #apercu .lv-barre { display: none; }
+  body.avec-apercu #apercu .pages, body.avec-apercu #apercu .pages.doubles { display: block; overflow: visible; padding: 0; }
+  body.avec-apercu #apercu .feuille { zoom: 1; box-shadow: none; margin: 0; break-after: page; break-inside: avoid; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body.avec-apercu #apercu .feuille:last-child { break-after: auto; }
+}

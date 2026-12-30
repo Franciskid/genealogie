@@ -1,0 +1,83 @@
+[
+  {
+    "id": "ex-src-1",
+    "titre": "Archives municipales de Tours — État civil 1850–1910 (exemple fictif)",
+    "url": "https://exemple.invalid/archives/tours-etat-civil",
+    "date": "2026-01-15",
+    "etat": "Exemple de référence documentaire",
+    "references": [
+      "charles-moreau-1822",
+      "auguste-moreau-1850",
+      "henri-moreau-1878",
+      "andre-moreau-1906"
+    ]
+  },
+  {
+    "id": "ex-src-2",
+    "titre": "Registre maritime de Bordeaux — Rôles d’équipage 1790–1912 (exemple fictif)",
+    "url": "https://exemple.invalid/archives/bordeaux-marine",
+    "date": "2026-01-15",
+    "etat": "Exemple de référence documentaire",
+    "references": [
+      "jacques-lambert-1764",
+      "guillaume-lambert-1796",
+      "armand-lambert-1826",
+      "jules-lambert-1855",
+      "marcel-lambert-1883",
+      "alice-renaud-1887",
+      "emile-lambert-1908"
+    ]
+  },
+  {
+    "id": "ex-src-3",
+    "titre": "Registres paroissiaux d’Indre-et-Loire — Baptêmes et mariages 1728–1825 (exemple fictif)",
+    "url": "https://exemple.invalid/archives/indre-et-loire-paroisses",
+    "date": "2026-01-15",
+    "etat": "Exemple de référence documentaire",
+    "references": [
+      "jean-moreau-1728",
+      "gabriel-moreau-1762",
+      "julien-moreau-1793",
+      "charles-moreau-1822"
+    ]
+  },
+  {
+    "id": "ex-src-4",
+    "titre": "Fonds typographique de Savoie — Imprimerie Blanc 1914–1975 (exemple fictif)",
+    "url": "https://exemple.invalid/archives/savoie-imprimerie",
+    "date": "2026-01-15",
+    "etat": "Exemple de référence documentaire",
+    "references": [
+      "joseph-blanc-1888",
+      "robert-blanc-1916",
+      "simone-laurent-1920"
+    ]
+  },
+  {
+    "id": "ex-src-5",
+    "titre": "Communauté des marchands fréquentant la Loire — Matricules 1755–1830 (exemple fictif)",
+    "url": "https://exemple.invalid/archives/loire-batellerie",
+    "date": "2026-01-15",
+    "etat": "Exemple de référence documentaire",
+    "references": [
+      "mathurin-fontaine-1730",
+      "jacques-fontaine-1764",
+      "louis-fontaine-1797",
+      "renaud-perrin-1763",
+      "martin-perrin-1795"
+    ]
+  },
+  {
+    "id": "ex-src-6",
+    "titre": "Tables décennales et registres de Blois et Vendôme 1726–1850 (exemple fictif)",
+    "url": "https://exemple.invalid/archives/loir-et-cher-tables",
+    "date": "2026-01-15",
+    "etat": "Exemple de référence documentaire",
+    "references": [
+      "claude-lefevre-1726",
+      "jean-moreau-1728",
+      "mathurin-fontaine-1730",
+      "jean-mercier-1763"
+    ]
+  }
+]

@@ -1,0 +1,128 @@
+/* La bande des générations : quatre valeurs en vue, les autres en faisant défiler. */
+.coupes { --cp: 36px; --fl: 22px; --np: 4; }
+.lg-liste:empty, .groupe.coupes:empty { display: none; }
+.groupe.coupes { gap: 0; min-width: 0; max-width: calc(var(--np) * (var(--cp) + 1px) + var(--fl) + 5px); } /* --np valeurs et une flèche ; la largeur ne change pas quand on fait défiler */
+.cp-defile { display: flex; align-self: stretch; align-items: center; gap: 1px; flex: 0 1 auto; min-width: 0; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: none; touch-action: pan-x; }
+.cp-defile::-webkit-scrollbar { display: none; }
+.groupe.coupes .cp-defile button { flex: 0 0 var(--cp); min-width: 0; padding: 0; text-align: center; }
+.groupe.coupes .cp-fl { flex: 0 0 var(--fl) !important; min-width: 0 !important; display: none; place-items: center; padding: 0; } /* les largeurs minimales des boutons ne valent pas pour elles */
+.groupe.coupes .cp-fl.encore { display: grid; } /* rien à voir de ce côté : pas de flèche, et pas de trou à sa place */
+.cp-fl svg { width: 8px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.groupe.coupes button[aria-disabled="true"] { opacity: .35; cursor: default; }
+.groupe.coupes button[aria-disabled="true"]:hover { color: var(--doux); }
+.cp-defile button:focus-visible { outline-offset: -2px; }
+@media (pointer: coarse) {
+  .coupes { --cp: 44px; --fl: 26px; }
+  .groupe.coupes .cp-fl[data-defile="-1"]::after { inset: -3px 0 -3px -14px; }
+  .groupe.coupes .cp-fl[data-defile="1"]::after { inset: -3px -14px -3px 0; }
+}
+
+/* La légende : le titre reste, la liste défile. */
+#legende:not([hidden]), #legende-carte, #legende-an:not([hidden]) { display: flex; flex-direction: column; overflow: hidden; }
+.legende .dedans { display: flex; flex-direction: column; min-height: 0; }
+.dedans > * { flex: none; }
+/* Son titre nomme toujours le mode des couleurs, avec « Changer », le retour aux branches et de quoi la replier. */
+.lg-titre { display: flex; flex: none; align-items: center; gap: 6px; min-width: 0; min-height: 36px; padding: 0 6px 0 12px; white-space: nowrap; }
+.lg-titre b { font-weight: 600; }
+.lg-titre span { min-width: 0; overflow: hidden; color: var(--doux); text-overflow: ellipsis; }
+.lg-titre .lg-court, #legende-carte .lg-titre .lg-long { display: none; }
+#legende-carte .lg-titre .lg-court, .lg-titre button span.lg-long { display: inline; }
+#legende-carte .lg-titre .lg-bouton span.lg-court { display: none; }
+.lg-titre button span { color: inherit; }
+.lg-bouton { flex: none; height: 28px; padding: 0 9px; border: 1px solid var(--trait); border-radius: 7px; font-size: 13px; font-weight: 500; white-space: nowrap; }
+.lg-bouton:hover { border-color: var(--trait2); background: var(--survol); }
+.lg-plier { display: grid; flex: none; place-items: center; width: 28px; height: 28px; margin-left: auto; border-radius: 7px; }
+.lg-plier:hover { background: var(--survol); }
+.lg-plier svg { width: 14px; }
+.pliee .lg-plier svg { transform: rotate(180deg); }
+.bande .lg-titre { justify-content: flex-start; margin: 0 0 8px -12px; }
+.dedans > .lg-liste { flex: 0 1 auto; min-height: 46px; margin: 0 -4px; padding: 1px 4px; overflow: auto; overscroll-behavior: contain; }
+.dedans > .cestmoi { align-self: flex-start; }
+.legende li small { flex: none; font-size: 12px; color: var(--doux); font-variant-numeric: tabular-nums; }
+#legende.large:not(.pliee) { width: min(760px, calc(100% - 92px)); max-height: 46%; }
+
+/* Au-delà de seize : rangée par arrière-grands-parents */
+.lg-groupes { columns: 250px; column-gap: 22px; }
+.lg-groupe:has(.lg-apercu) { break-inside: avoid; }
+.lg-tete { display: flex; align-items: center; gap: 8px; break-inside: avoid; break-after: avoid; }
+.lg-tete > button { display: grid; flex: 1; grid-template-columns: minmax(0, 1fr) 14px; align-items: center; column-gap: 8px; min-width: 0; min-height: 36px; padding: 2px 0; text-align: left; line-height: 1.3; }
+.lg-tete b { overflow: hidden; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.lg-tete small { grid-column: 1; font-size: 12px; color: var(--doux); font-variant-numeric: tabular-nums; }
+.lg-tete svg { grid-column: 2; grid-row: 1 / 3; width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.lg-tete [aria-expanded="true"] svg { transform: rotate(180deg); }
+.lg-tete > button:hover b { text-decoration: underline; text-underline-offset: 3px; }
+.lg-apercu { display: flex; flex-wrap: wrap; gap: 2px; margin: 0 0 7px 24px; } .lg-apercu i { width: 8px; height: 8px; border-radius: 2px; }
+.legende .lg-groupe ul { display: flex; flex-direction: column; flex-wrap: nowrap; gap: 0; margin: 0 0 7px; padding-left: 24px; }
+.legende .lg-groupe li { max-width: none; margin: 0; }
+.legende .lg-groupe li small { margin-left: auto; padding-left: 6px; }
+.lg-communs { margin: 0 0 2px 24px; font-size: 12px; color: var(--doux); }
+.lg-partie { margin: 6px 0 2px; font-size: 12px; font-weight: 600; color: var(--texte); }
+.legende i.teinte, .cle i.teinte { border-radius: 5px; }
+.cle .lg-groupes { columns: auto; }
+
+/* La légende de la carte, et au-dessus de la glissière du temps quand une année est choisie. Le bas de la carte reste à OpenStreetMap. */
+#legende-carte { position: absolute; z-index: 3; left: 16px; bottom: 28px; width: 360px; max-width: calc(100% - 92px); max-height: calc(100% - 190px); background: color-mix(in srgb, var(--carte) 95%, transparent); border: 1px solid var(--trait); border-radius: 12px; box-shadow: var(--ombre); }
+#carte:has(.epoques:not(.arrete)) #legende-carte { bottom: 86px; max-height: calc(100% - 250px); }
+#legende-carte:empty { display: none; }
+#legende-carte.pliee { width: auto; }
+/* La légende de l'exploration des ancêtres, en bas à gauche. */
+#legende-an { position: absolute; z-index: 2; left: 16px; bottom: 16px; max-width: min(520px, calc(100% - 250px)); max-height: 46%; background: color-mix(in srgb, var(--carte) 95%, transparent); border: 1px solid var(--trait); border-radius: 12px; box-shadow: var(--ombre); cursor: default; }
+#legende-an.pliee { max-width: calc(100% - 92px); }
+#legende-an ul { display: flex; flex-wrap: wrap; gap: 0 18px; }
+#legende-an .legende-fois ul { gap: 2px 16px; }
+#legende-an .legende-fois p, #legende-an .note { margin: 6px 0 0; }
+#legende-an .legende + .note, #legende-an .legende-fois + .legende { margin-top: 6px; }
+#legende-carte ul { display: flex; flex-direction: column; }
+#legende-carte li button { flex: 0 1 auto; } #legende-carte li small { min-width: 6ch; margin-left: auto; padding-left: 6px; text-align: right; }
+.lg-liste, .lc-signes, .volet { scrollbar-gutter: stable; }
+#legende-carte .lg-groupes { columns: auto; }
+#legende-carte .cestmoi { margin: 6px 0 0; font-size: 13px; }
+#legende-carte .dedans > .lc-signes { flex: 0 0 auto; min-height: 34px; max-height: min(300px, 36vh); margin-top: 8px; overflow: auto; overscroll-behavior: contain; border-top: 1px solid var(--trait); }
+.lc-signes > button { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 34px; font-weight: 500; }
+.lc-signes > button svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; } .lc-signes > button[aria-expanded="true"] svg { transform: rotate(180deg); }
+#legende-carte .lc-signes li { gap: 9px; min-height: 0; padding: 3px 0; font-size: 12.5px; line-height: 1.35; white-space: nowrap; } .lc-signes li span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.s { position: relative; flex: none; width: 18px; height: 16px; }
+.s::before, .s::after { content: ''; position: absolute; left: 50%; top: 50%; translate: -50% -50%; }
+.s-point::before, .s-anneau::before, .s-gris::before, .s-choisi::before { width: 9px; height: 9px; border-radius: 50%; background: var(--texte); }
+.s-anneau::before { width: 5px; height: 5px; background: none; border: 2px solid var(--texte); }
+.s-gris::before { background: #8c929c; }
+.s-region::before { width: 14px; height: 11px; border: 1px solid var(--trait2); border-radius: 3px; background: color-mix(in oklab, var(--texte) 18%, transparent); }
+.s-pale::before { width: 9px; height: 9px; border-radius: 50%; background: var(--texte); opacity: .4; }
+.s-choisi::after { width: 12px; height: 12px; border: 1.5px solid var(--texte); border-radius: 50%; } .s-choisi::before { width: 7px; height: 7px; }
+.s-visage::before, .s-visage-p::before { width: 10px; height: 10px; border: 2px solid var(--texte); border-radius: 50%; }
+.s-visage-p::before { border-style: dashed; }
+.s-nuage::before { width: 5px; height: 5px; border-radius: 50%; background: var(--texte); box-shadow: -6px -1px var(--texte), 5px -3px var(--texte), -3px 5px var(--texte), 4px 4px var(--texte), -1px -5px var(--texte); }
+.s-ombre::before { width: 14px; height: 14px; border-radius: 50%; background: var(--doux); opacity: .25; }
+.s-adresse::before { width: 9px; height: 9px; border-radius: 2.5px; background: var(--texte); }
+.s-fil::before, .s-vie::before, .s-trace::before, .s-maison-fil::before { width: 18px; height: 2.5px; border-radius: 2px; background: var(--doux); }
+.s-maison-fil::before { height: 1.5px; background: var(--accent); }
+.s-maison-fil::after { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); left: 3px; }
+.s-fil-p::before { width: 18px; border-top: 2px dashed var(--doux); }
+.s-vie::before { height: 2px; background: var(--texte); } .s-vie::after { border: 4px solid transparent; border-left: 6px solid var(--texte); border-right: 0; }
+.s-trace::before { width: 12px; height: 1.5px; opacity: .8; }
+@media (pointer: coarse) {
+  .lg-titre { min-height: 46px; }
+  .lg-bouton { height: 34px; }
+  .lg-plier { width: 44px; height: 44px; margin-right: -4px; }
+  .lc-signes > button, .lg-tete > button, #legende-carte .cestmoi { min-height: 44px; }
+  #legende-carte .dedans > .lc-signes { min-height: 44px; }
+  .legende .lg-groupe li { min-height: 44px; }
+}
+@media (max-width: 820px) and (orientation: portrait), (max-width: 820px) and (min-height: 501px), (max-width: 820px) and (pointer: fine), (max-width: 820px) and (pointer: none) {
+  #legende:not(.pliee) { max-height: min(46%, calc(100% - var(--volet) - 140px)); }
+  #legende.large:not(.pliee) { width: calc(100% - 82px); }
+  .lg-titre .lg-long, .lg-titre button span.lg-long { display: none; }
+  .lg-titre .lg-court, .lg-titre button span.lg-court { display: inline; }
+  #legende-carte, #carte:has(.epoques:not(.arrete)) #legende-carte { left: 12px; bottom: calc(var(--volet) + 30px); max-width: calc(100% - 76px); max-height: min(46%, calc(100% - var(--volet) - 200px)); }
+  #carte:has(.epoques:not(.arrete)) #legende-carte { bottom: calc(var(--volet) + 96px); max-height: min(46%, calc(100% - var(--volet) - 232px)); }
+  #legende-an { left: 12px; bottom: calc(var(--volet) + 64px); max-width: calc(100% - 24px); max-height: min(36%, calc(100% - var(--volet) - 254px)); }
+  .lg-titre { gap: 4px; padding-left: 10px; } .lg-titre .lg-bouton { padding: 0 7px; } .lg-titre .lg-plier { width: 34px; margin-right: -4px; }
+  main:has(aside:is(.haut, .glisse)) > #carte #legende-carte, main:has(aside:is(.haut, .glisse)) #legende-an { visibility: hidden; }
+}
+@media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
+  #legende:not(.pliee), #legende.large:not(.pliee) { width: 290px; max-height: calc(100% - 72px); }
+  #legende .lg-groupes { columns: auto; }
+  #legende-carte, #carte:has(.epoques:not(.arrete)) #legende-carte { left: calc(12px + var(--sg)); bottom: calc(24px + var(--sb)); max-height: calc(100% - 82px - var(--sb)); }
+  #carte:has(.epoques:not(.arrete)) #legende-carte { bottom: calc(64px + var(--sb)); max-height: calc(100% - 122px - var(--sb)); }
+  #legende-an { left: calc(12px + var(--sg)); bottom: calc(8px + var(--sb)); max-height: calc(100% - 66px); }
+}

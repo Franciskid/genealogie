@@ -1,0 +1,69 @@
+0 HEAD
+1 SOUR Exemple
+1 GEDC
+2 VERS 5.5.1
+2 FORM LINEAGE-LINKED
+1 CHAR UTF-8
+0 @I1@ INDI
+1 NAME Arthur /Mercier/
+1 SEX M
+1 BIRT
+2 DATE 14 MAY 1892
+2 PLAC Rouen, Seine-Maritime
+1 DEAT
+2 DATE 22 NOV 1967
+2 PLAC Rouen, Seine-Maritime
+1 OCCU Menuisier
+1 FAMS @F1@
+0 @I2@ INDI
+1 NAME Louise /Bernard/
+1 SEX F
+1 BIRT
+2 DATE ABT 1895
+2 PLAC Caen, Calvados
+1 DEAT
+2 DATE 1974
+2 PLAC Rouen, Seine-Maritime
+1 FAMS @F1@
+0 @I3@ INDI
+1 NAME Marc /Mercier/
+1 SEX M
+1 BIRT
+2 DATE 3 SEP 1922
+2 PLAC Rouen, Seine-Maritime
+1 DEAT
+2 DATE 18 JAN 2005
+2 PLAC Paris
+1 OCCU Libraire
+1 FAMC @F1@
+1 FAMS @F2@
+0 @I4@ INDI
+1 NAME Simone /Petit/
+1 SEX F
+1 BIRT
+2 DATE 1925
+2 PLAC Orléans, Loiret
+1 FAMS @F2@
+0 @I5@ INDI
+1 NAME Julien /Mercier/
+1 SEX M
+1 BIRT
+2 DATE 1954-06-11
+2 PLAC Paris
+1 OCCU Musicien
+1 FAMC @F2@
+0 @F1@ FAM
+1 HUSB @I1@
+1 WIFE @I2@
+1 CHIL @I3@
+1 MARR
+2 DATE 12 JUN 1920
+2 PLAC Rouen, Seine-Maritime
+0 @F2@ FAM
+1 HUSB @I3@
+1 WIFE @I4@
+1 CHIL @I5@
+1 MARR
+2 DATE 1950
+2 PLAC Paris
+0 TRLR

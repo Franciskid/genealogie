@@ -1,0 +1,19 @@
+/* La petite fiche d'une terre, posée sur la carte. */
+.carte-terre { position: absolute; z-index: 6; width: 300px; max-height: min(460px, calc(100% - 170px)); overflow: auto; overscroll-behavior: contain; padding: 16px 16px 12px; border-radius: 16px; background: var(--carte); color: var(--texte); box-shadow: 0 1px 2px rgb(16 18 20 / .1), 0 12px 36px rgb(16 18 20 / .18); font-size: 14px; line-height: 1.45; }
+.carte-terre h2 { margin: 0 36px 2px 0; font-size: 21px; line-height: 1.2; font-weight: 500; text-wrap: balance; }
+.carte-terre h3 { margin: 12px 0 4px; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--doux); user-select: none; }
+.carte-terre h3 span { font-weight: 500; }
+.carte-terre p { margin: 0; }
+.carte-terre .t-dates { font-size: 13px; color: var(--doux); }
+.carte-terre .t-resume { margin-top: 9px; text-wrap: pretty; }
+.carte-terre .t-resume em { color: var(--doux); }
+.carte-terre .t-gens { margin: 0 -8px; }
+.carte-terre .t-fermer { position: absolute; top: 8px; right: 8px; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; color: var(--doux); user-select: none; }
+.carte-terre .t-fermer svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
+.carte-terre .t-plus { min-height: 32px; font-size: 13px; font-weight: 600; color: var(--accent); user-select: none; white-space: nowrap; }
+.carte-terre .t-aussi { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 10px; font-size: 13px; color: var(--doux); }
+.carte-terre .t-aussi button { padding: 4px 10px; border-radius: 99px; background: var(--bande); color: var(--titre-c); font-family: var(--titre-police); font-style: italic; font-size: 13.5px; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; user-select: none; }
+.carte-terre details { margin-top: 10px; font-size: 13px; color: var(--doux); }
+.carte-terre summary { cursor: pointer; user-select: none; }
+@media (max-width: 760px) { .carte-terre { left: 10px; right: 10px; width: auto; max-height: 42%; } }
+@media (pointer: coarse) { .carte-terre .t-fermer { width: 44px; height: 44px; top: 4px; right: 4px; } .carte-terre .t-aussi button, .carte-terre .t-plus, .carte-terre summary { min-height: 40px; } }

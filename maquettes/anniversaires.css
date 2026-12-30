@@ -1,0 +1,28 @@
+/* « Aujourd’hui dans la famille » et le calendrier. */
+
+.jourdhui { margin: 0 0 18px; padding-bottom: 14px; border-bottom: 1px solid var(--trait); }
+.jourdhui h3 { margin: 0 0 4px; font-size: 14px; font-weight: 600; }
+.jourdhui ul { list-style: none; margin: 0; padding: 0; }
+.jourdhui li button { display: block; width: calc(100% + 16px); margin: 0 -8px; padding: 5px 8px; border-radius: 8px; text-align: left; line-height: 1.35; font-size: 14px; }
+.jourdhui li button:hover { background: var(--survol); } .jourdhui li span { display: block; text-wrap: pretty; } .jourdhui li b { font-weight: 600; }
+.jourdhui small { display: block; font-size: 12.5px; color: var(--doux); }
+.jourdhui .cestmoi { margin: 8px 0 0; }
+
+#calendrier { width: min(560px, calc(100vw - 24px)); height: min(760px, calc(100dvh - 32px)); padding: 0; border: 0; border-radius: 18px; background: var(--carte); color: var(--texte); box-shadow: var(--ombre2); }
+#calendrier[open] { display: flex; flex-direction: column; } #calendrier::backdrop { background: rgb(16 18 20 / .45); }
+.cal-tete { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 20px 12px; } .cal-tete h2 { margin: 0; font-size: 19px; font-weight: 600; letter-spacing: -.02em; }
+.cal-fermer { flex: none; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 9px; color: var(--doux); } .cal-fermer:hover { background: var(--survol); color: var(--texte); } .cal-fermer svg { width: 16px; height: 16px; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+#calendrier > .puces { padding: 0 20px 8px; }
+.cal-mois { display: flex; align-items: center; justify-content: space-between; margin: 4px 20px 0; padding: 4px 0; border-block: 1px solid var(--trait); } .cal-mois h3 { margin: 0; font-size: 15px; font-weight: 600; }
+.cal-mois button { width: 40px; height: 36px; border-radius: 9px; font-size: 20px; line-height: 1; color: var(--doux); } .cal-mois button:hover { background: var(--survol); color: var(--texte); }
+.cal-liste { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 4px 20px 12px; }
+.cal-liste ol, .cal-liste ul { list-style: none; margin: 0; padding: 0; }
+.cal-liste ol > li { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 0 8px; padding: 6px 0; border-bottom: 1px solid var(--trait); }
+.cal-jour { padding-top: 6px; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--doux); } .cal-liste .ici .cal-jour { color: var(--marque); }
+.cal-liste ul button { display: block; width: 100%; padding: 6px 8px; border-radius: 8px; text-align: left; font-size: 14px; line-height: 1.35; } .cal-liste ul button:hover { background: var(--survol); }
+.cal-liste button b { font-weight: 500; } .cal-liste small { display: block; font-size: 12.5px; color: var(--doux); } .cal-liste small i { font-style: normal; }
+.cal-pied { padding: 12px 20px calc(14px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--trait); } .cal-pied .note { margin: 8px 0 0; }
+.cal-pied .fort { height: var(--h); padding: 0 16px; border-radius: 10px; background: var(--texte); color: var(--sur); font-weight: 500; } .cal-pied .fort:disabled { opacity: .45; }
+
+@media (max-width: 600px) { #calendrier { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; border-radius: 0; } #calendrier > .puces { flex-wrap: nowrap; overflow-x: auto; flex: none; } #calendrier > .puces button { flex: none; } }
+@media (pointer: coarse) { .jourdhui li button, .jourdhui .cestmoi, .cal-liste ul button { min-height: 44px; } .cal-fermer, .cal-mois button { width: 44px; height: 44px; } #calendrier > .puces { padding-block: 4px; } }

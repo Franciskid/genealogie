@@ -1,0 +1,252 @@
+{
+  "noms": [
+    {
+      "nom": "Moreau",
+      "accroche": "Treize générations fictives de serruriers, horlogers, ingénieurs et luthiers, de la Touraine aux Alpes.",
+      "origine": "Nom de famille très répandu en France, utilisé ici pour illustrer l’application depuis 1668.",
+      "histoire": "Des compagnons serruriers de Tours au XVIIe siècle jusqu’à l’atelier d’horlogerie ouvert rue Nationale en 1850, puis aux branches contemporaines de Lyon, Bordeaux et Annecy, cette famille imaginaire relie artisans mécaniciens, ingénieurs civils et luthiers.",
+      "reperes": [
+        [
+          "1668",
+          "Serrurier à Tours"
+        ],
+        [
+          "1850",
+          "Atelier d’horlogerie rue Nationale"
+        ],
+        [
+          "1934",
+          "Installation à Lyon"
+        ],
+        [
+          "1968",
+          "Branche savoyarde à Annecy"
+        ]
+      ],
+      "lieux": [
+        {
+          "nom": "Tours",
+          "commune": "Indre-et-Loire",
+          "note": "Berceau fictif depuis 1668"
+        },
+        {
+          "nom": "Lyon",
+          "commune": "Rhône",
+          "note": "Chantiers d’ouvrages d’art"
+        },
+        {
+          "nom": "Annecy",
+          "commune": "Haute-Savoie",
+          "note": "Atelier de lutherie"
+        }
+      ],
+      "sources": [
+        "ex-src-1",
+        "ex-src-3"
+      ],
+      "confiance": "sure"
+    },
+    {
+      "nom": "Lambert",
+      "accroche": "Huit générations fictives de marins, armateurs, médecins et libraires entre Bordeaux et La Rochelle.",
+      "origine": "Ancien prénom d’origine germanique devenu patronyme.",
+      "histoire": "Ancrée sur la façade atlantique depuis les maîtres de barque de 1764, cette branche imaginaire relie le cabotage bordelais et les traversées au long cours à la médecine, la librairie et la restauration d’art.",
+      "reperes": [
+        [
+          "1764",
+          "Maître de barque sur la Gironde"
+        ],
+        [
+          "1883",
+          "Traversées commerciales depuis Bordeaux"
+        ],
+        [
+          "1936",
+          "Cabinet médical et librairie familiale"
+        ]
+      ],
+      "lieux": [
+        {
+          "nom": "Bordeaux",
+          "commune": "Gironde",
+          "note": "Port d’attache fictif"
+        },
+        {
+          "nom": "La Rochelle",
+          "commune": "Charente-Maritime",
+          "note": "Librairie maritime"
+        }
+      ],
+      "sources": [
+        "ex-src-2"
+      ],
+      "confiance": "sure"
+    },
+    {
+      "nom": "Fontaine",
+      "accroche": "Mariniers de Loire et charpentiers de marine entre Amboise, Blois et Orléans au XVIIIe siècle.",
+      "origine": "Nom topographique désignant une source ou un point d’eau.",
+      "histoire": "Cette lignée fictive suit la batellerie ligérienne sur quatre générations entre 1730 et 1850, avant de s’unir aux horlogers Moreau à Tours.",
+      "reperes": [
+        [
+          "1730",
+          "Batellerie à Amboise"
+        ],
+        [
+          "1823",
+          "Alliance avec les vignerons de Saumur"
+        ]
+      ],
+      "lieux": [
+        {
+          "nom": "Amboise",
+          "commune": "Indre-et-Loire",
+          "note": "Port de Loire fictif"
+        }
+      ],
+      "sources": [
+        "ex-src-5"
+      ],
+      "confiance": "sure"
+    },
+    {
+      "nom": "Garnier",
+      "accroche": "Tonneliers et vignerons bourguignons établis entre Dijon et Beaune depuis 1665.",
+      "origine": "Ancien prénom d’origine germanique, fréquent en Bourgogne.",
+      "histoire": "Maîtres tonneliers de Dijon à Beaune depuis 1665, reliés ensuite aux musiciens lyonnais au XXe siècle.",
+      "reperes": [
+        [
+          "1665",
+          "Tonnellerie à Dijon"
+        ],
+        [
+          "1908",
+          "Alliance viticole à Beaune"
+        ]
+      ],
+      "lieux": [
+        {
+          "nom": "Dijon",
+          "commune": "Côte-d’Or",
+          "note": "Atelier fictif"
+        },
+        {
+          "nom": "Beaune",
+          "commune": "Côte-d’Or",
+          "note": "Vignoble fictif"
+        }
+      ],
+      "sources": [],
+      "confiance": "sure"
+    },
+    {
+      "nom": "Lefèvre",
+      "accroche": "Verriers de Blois et dentellières du Loir-et-Cher sur huit générations.",
+      "origine": "Du latin faber, désignant le forgeron ou l’artisan.",
+      "histoire": "Présente dès 1666 à Blois, cette branche fictive partage un ancêtre commun Mercier avec la lignée bourguignonne, créant un implexe visible dans l’éventail.",
+      "reperes": [
+        [
+          "1666",
+          "Verrerie à Blois"
+        ],
+        [
+          "1904",
+          "Mariage avec Henri Moreau"
+        ]
+      ],
+      "lieux": [
+        {
+          "nom": "Blois",
+          "commune": "Loir-et-Cher",
+          "note": "Verrerie fictive"
+        }
+      ],
+      "sources": [
+        "ex-src-6"
+      ],
+      "confiance": "sure"
+    },
+    {
+      "nom": "Martin",
+      "accroche": "Branche dauphinoise imaginaire de tanneurs, gantiers, menuisiers et guides de montagne.",
+      "origine": "Patronyme le plus porté en France.",
+      "histoire": "Établie entre Grenoble, Gap et Valence depuis 1829, cette branche maternelle illustre l’artisanat alpin et la montagne sur six générations.",
+      "reperes": [
+        [
+          "1829",
+          "Tannerie à Grenoble"
+        ],
+        [
+          "1858",
+          "Ganterie dauphinoise"
+        ],
+        [
+          "1942",
+          "Compagnie des guides de l’Isère (fictif)"
+        ]
+      ],
+      "lieux": [
+        {
+          "nom": "Grenoble",
+          "commune": "Isère",
+          "note": "Branche alpine fictive"
+        }
+      ],
+      "sources": [],
+      "confiance": "sure"
+    },
+    {
+      "nom": "Blanc",
+      "accroche": "Relieurs, typographes, imprimeurs et botanistes entre Chambéry et Annecy.",
+      "origine": "Surnom lié à la couleur claire des cheveux ou du teint.",
+      "histoire": "Arrêtée volontairement à cinq générations dans cet arbre de démonstration, la branche Blanc montre l’asymétrie naturelle des recherches généalogiques.",
+      "reperes": [
+        [
+          "1859",
+          "Atelier de reliure à Chambéry"
+        ],
+        [
+          "1914",
+          "Presse typographique alpine"
+        ]
+      ],
+      "lieux": [
+        {
+          "nom": "Chambéry",
+          "commune": "Savoie",
+          "note": "Imprimerie fictive"
+        }
+      ],
+      "sources": [
+        "ex-src-4"
+      ],
+      "confiance": "sure"
+    },
+    {
+      "nom": "Chevalier",
+      "accroche": "Architectes, navigateurs et chercheurs entre Nantes, Saint-Malo et Rennes.",
+      "origine": "Nom issu d’un titre ou d’un surnom médiéval.",
+      "histoire": "Cette branche collatérale fictive illustre l’affichage des cousins éloignés et le calcul du chemin de parenté dans l’onglet Lien.",
+      "reperes": [
+        [
+          "1935",
+          "Union à Nantes"
+        ],
+        [
+          "1967",
+          "Installation à Rennes"
+        ]
+      ],
+      "lieux": [
+        {
+          "nom": "Nantes",
+          "commune": "Loire-Atlantique",
+          "note": "Exemple fictif"
+        }
+      ],
+      "sources": [],
+      "confiance": "sure"
+    }
+  ],
+  "personnes": []
+}

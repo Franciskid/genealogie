@@ -1,0 +1,47 @@
+/* Plusieurs chemins vers une même personne, et la consanguinité. */
+
+#bulle .multi, #bulle2 .multi, #gestes-nom .multi { display: inline-block; font-weight: 600; }
+
+aside .chemins-phrase { margin: 0 0 12px; text-wrap: pretty; }
+.chemins .note { margin: 8px 0; } .chemins h4 { margin: 14px 0 4px; font-size: 13px; font-weight: 500; color: var(--doux); }
+.chemins-voir { display: inline; color: var(--texte); font-weight: 500; text-decoration: underline; text-decoration-color: var(--trait2); text-underline-offset: 3px; }
+.chemins ol, .chemins ul { list-style: none; margin: 0; padding: 0; }
+.chemins-part + .chemins-part { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--trait); }
+.chemins button[data-chemin] { display: flex; align-items: baseline; justify-content: space-between; gap: 2px 12px; width: calc(100% + 16px); min-height: 32px; margin: 0 -8px; padding: 5px 8px; text-align: left; border-radius: 8px; line-height: 1.35; }
+.chemins button[data-chemin] b { font-weight: 600; text-wrap: pretty; } .chemins button[data-chemin] span { flex: none; max-width: 45%; font-size: 13px; color: var(--doux); font-variant-numeric: tabular-nums; }
+.chemins button[data-chemin]:hover { background: var(--survol); } .chemins button[data-chemin][aria-pressed="true"] { background: var(--appui); box-shadow: inset 0 0 0 1px var(--trait2); }
+.chemins button.chemins-tous { display: inline-flex; width: auto; margin: 12px 0 0; padding: 4px 12px; font-size: 13.5px; font-weight: 500; border: 1px solid var(--trait); } .chemins button.chemins-tous[hidden] { display: none; }
+/* L'itinéraire : un trait continu là où tout est commun, qui se dédouble à chaque fourche. */
+.itin { font-size: 14px; }
+.itin-noms { display: flex; flex-wrap: wrap; gap: 0 4px; padding: 3px 0; line-height: 1.55; } .itin-noms li:not(:last-child)::after { content: '›'; margin: 0 2px 0 6px; color: var(--doux); }
+.itin-noms button { display: inline; text-align: left; } .itin-noms button:hover b { text-decoration: underline; text-decoration-color: var(--trait2); text-underline-offset: 3px; } .itin-noms b { font-weight: 500; } .itin-noms b.sans { color: var(--doux); font-weight: 400; } .itin-noms small { color: var(--doux); font-size: 12px; font-variant-numeric: tabular-nums; }
+.itin-noeud { position: relative; margin: 6px 0; padding-left: 18px; line-height: 1.4; } .itin-noeud::before { content: ''; position: absolute; left: 1px; top: 6px; width: 8px; height: 8px; border: 2px solid var(--texte); border-radius: 50%; }
+.itin-noeud small { display: block; font-size: 12.5px; color: var(--doux); } .itin-noeud .vers-qui { display: inline; font-weight: 600; text-align: left; } .vers-qui:hover { text-decoration: underline; text-decoration-color: var(--trait2); text-underline-offset: 3px; }
+.itin-fourche > ul { display: grid; gap: 6px; margin: 4px 0 4px 5px; } .itin-fourche > ul > li { padding-left: 16px; border-left: 2px solid var(--trait2); }
+.chemins details.itin-fourche > summary { padding: 5px 0; border: 0; font-size: 13.5px; color: var(--doux); cursor: pointer; } .chemins details.itin-fourche > summary:hover { color: var(--texte); }
+
+.chemins-lien { margin: 16px auto 0; max-width: 700px; } .chemins-lien > p { margin: 0 0 10px; color: var(--texte); text-wrap: balance; }
+.chemins-lien .puces { justify-content: center; } .chemins-lien .puces button { height: auto; min-height: 32px; padding-block: 5px; white-space: normal; text-align: left; text-wrap: pretty; } .chemins-lien .chemins-detail { margin: 10px 0 0; font-size: 14px; color: var(--doux); }
+
+.consang h3 span { font-weight: 400; font-size: 12.5px; color: var(--doux); }
+.consang h4 { margin: 14px 0 4px; font-size: 13.5px; font-weight: 600; }
+.consang-valeur { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; margin: 0; } .consang-valeur b { font-size: 22px; font-weight: 600; letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .consang-valeur span { color: var(--doux); font-size: 14px; }
+.consang-parts { list-style: none; margin: 0; padding: 0; font-size: 14px; } .consang-parts li { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 6px 0; border-top: 1px solid var(--trait); }
+.consang-parts i { flex: none; font-style: normal; color: var(--doux); font-variant-numeric: tabular-nums; }
+.consang button[data-id] { display: inline; text-align: left; color: var(--texte); text-decoration: underline; text-decoration-color: var(--trait2); text-underline-offset: 3px; }
+.consang-parente { margin: 10px 0; font-size: 14px; }
+.consang summary { padding: 8px 0; font-size: 13.5px; color: var(--doux); cursor: pointer; }
+.consang table { width: 100%; border-collapse: collapse; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+.consang th, .consang td { padding: 5px 6px; border-bottom: 1px solid var(--trait); text-align: right; font-weight: 400; vertical-align: top; }
+.consang tr > :first-child { text-align: left; padding-left: 0; } .consang thead th { color: var(--doux); }
+.consang-page h3 { margin: 28px 0 8px; font-size: 15px; }
+.consang-page small { display: block; font-size: 12.5px; color: var(--doux); }
+.consang-rep th { width: 11em; } .consang-rep td:nth-child(2) { width: 100%; vertical-align: middle; } .consang-rep i { display: block; height: 8px; border-radius: 2px; background: var(--trait2); }
+.consang-page th, .consang-page td { overflow-wrap: anywhere; } .consang-rep th, .consang-rep td { white-space: nowrap; }
+
+@media (pointer: coarse) {
+  .chemins button[data-chemin], .chemins summary, .consang summary { min-height: 44px; align-items: center; } .itin-noms button { min-height: 32px; }
+  .chemins-voir, .consang button[data-id] { padding: 12px 2px; margin: -8px 0; display: inline-block; }
+}
+
+#admin .consang-page > p:first-of-type { margin-top: 14px; }

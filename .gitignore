@@ -1,0 +1,22 @@
+# Tout est ignoré par défaut afin que vos données personnelles ne soient jamais commitées
+/*
+!/.gitignore
+!/.env.example
+!/Dockerfile
+!/docker-compose.yml
+!/LICENSE
+!/README.md
+!/docs/
+!/exemple/
+!/maquettes/
+!/scripts/
+
+# Tests locaux sur données privées éventuelles
+/maquettes/verifier-famille.mjs
+
+.DS_Store
+__pycache__/
+*.pyc
+*.zip
+.env
+.env.local

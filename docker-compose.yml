@@ -1,0 +1,29 @@
+services:
+  genealogie:
+    build: .
+    container_name: genealogie
+    restart: unless-stopped
+    ports:
+      # Écoute locale par défaut (recommandé derrière un reverse proxy HTTPS ou en mode keycloak).
+      # Pour exposer directement sur le réseau local, utilisez : "${GENEALOGIE_PORT:-4180}:4180"
+      - "127.0.0.1:${GENEALOGIE_PORT:-4180}:4180"
+    environment:
+      # Propriétaire des fichiers créés dans ./donnees (sur Linux, ajuster avec id -u / id -g)
+      PUID: ${PUID:-1000}
+      PGID: ${PGID:-1000}
+      # Authentification : local (page de connexion intégrée), none (lecture seule dans Docker), ou keycloak (oauth2-proxy)
+      GENEALOGIE_AUTH: ${GENEALOGIE_AUTH:-local}
+      GENEALOGIE_ADMIN_USER: ${GENEALOGIE_ADMIN_USER:-admin}
+      GENEALOGIE_ADMIN_PASSWORD: ${GENEALOGIE_ADMIN_PASSWORD:-}
+      GENEALOGIE_SESSION_SECRET: ${GENEALOGIE_SESSION_SECRET:-}
+      GENEALOGIE_HOTE: ${GENEALOGIE_HOTE:-}
+      GENEALOGIE_ROLE_ADMIN: ${GENEALOGIE_ROLE_ADMIN:-}
+      GENEALOGIE_ROLE_USER: ${GENEALOGIE_ROLE_USER:-}
+      KEYCLOAK_ADMIN_URL: ${KEYCLOAK_ADMIN_URL:-}
+      COMPTES_URL: ${COMPTES_URL:-}
+      COMPTES_JETON: ${COMPTES_JETON:-}
+    volumes:
+      # Toutes les données (arbre, journal, imports, photos, comptes) vivent dans ./donnees
+      - ./donnees:/app/donnees
+      # Optionnel : fonds de carte hors-ligne (~6 Go générés par ./scripts/cartes.sh)
+      # - ./cartes:/app/cartes:ro

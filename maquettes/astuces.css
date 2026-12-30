@@ -1,0 +1,21 @@
+/* Les astuces : à l'envers de la page, pour ne se confondre ni avec un bouton ni avec une fiche. */
+#astuce { position: fixed; inset: auto; z-index: 60; margin: 0; border: 0; overflow: visible; display: none; align-items: center; gap: 8px; width: max-content; max-width: min(280px, calc(100vw - 16px)); padding: 6px 10px; border-radius: 8px; background: var(--texte); color: var(--fond); box-shadow: 0 4px 14px rgb(0 0 0 / .18); font-size: 12.5px; font-weight: 500; line-height: 1.35; letter-spacing: -.005em; text-wrap: balance; pointer-events: none; opacity: 0; }
+#astuce:is(:popover-open, .vue) { display: flex; }
+#astuce kbd { position: static; display: block; margin: 0; flex: none; min-width: 18px; height: auto; padding: 1px 5px; border: 1px solid color-mix(in srgb, var(--fond) 32%, transparent); border-radius: 5px; background: none; color: inherit; font: inherit; font-size: 11px; text-align: center; opacity: .85; }
+#astuce[data-cote="bas"] { --dy: -4px; } #astuce[data-cote="haut"] { --dy: 4px; } #astuce[data-cote="gauche"] { --dx: 4px; }
+#astuce.vue { opacity: 1; animation: astuce .14s cubic-bezier(.2, .7, .3, 1); }
+@keyframes astuce { from { opacity: 0; transform: translate(var(--dx, 0), var(--dy, 0)) scale(.98); } }
+@media (prefers-reduced-motion: reduce) { #astuce.vue { animation: none; } }
+@media print { #astuce { display: none !important; } }
+
+/* Les petits gestes d'un nom (gestes-nom.js) */
+#gestes-nom { position: fixed; z-index: 35; background: var(--carte); border: 1px solid var(--trait2); border-radius: 10px; box-shadow: var(--ombre2); }
+#gestes-nom[hidden] { display: none; }
+#gestes-nom.case { width: max-content; min-width: 190px; max-width: min(380px, calc(100vw - 16px)); }
+#gestes-nom .gn-mot { padding: 7px 11px; font-size: 13.5px; line-height: 1.45; }
+#gestes-nom .gn-boutons { display: flex; gap: 2px; padding: 3px; }
+#gestes-nom.case .gn-boutons { border-top: 1px solid var(--trait); }
+#gestes-nom button { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 7px; color: var(--doux); user-select: none; -webkit-user-select: none; }
+#gestes-nom button:hover { background: var(--survol); color: var(--texte); }
+#gestes-nom button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; color: var(--texte); }
+#gestes-nom button svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }

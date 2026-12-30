@@ -1,0 +1,112 @@
+/* La ligne sous le menu, la même sur toutes les pages : « Qui » (qui l'on montre) et « Apparence » (comment c'est dessiné), et leurs deux panneaux. */
+#commun { position: relative; z-index: 8; display: flex; align-items: center; gap: 8px; min-height: 51px; padding: 4px 12px 4px 24px; background: var(--carte); border-bottom: 1px solid var(--trait); user-select: none; -webkit-user-select: none; }
+#commun[hidden] { display: none; }
+#commun .ancre { flex: none; }
+/* Le titre de la vue, à gauche des boutons. Sa place ne dépend pas de ce qu'il dit : d'une vue à l'autre, rien ne bouge. */
+#intitule { flex: 0 1 580px; min-width: 0; margin-right: 8px; }
+#intitule > div { display: none; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 10px; }
+body:is(:not([data-vue]), [data-vue="arbre"]) #intitule > .sujet, body[data-vue="ancetres"] #intitule > .sujet-an, body[data-vue="carte"] #intitule > .sujet-carte, body[data-vue="stats"] #intitule > .sujet-page { display: grid; }
+#intitule :is(h2, p) { grid-column: 1 / -1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+#intitule h2 { font-size: 18px; font-weight: 600; line-height: 22px; letter-spacing: -.018em; }
+#intitule p { position: relative; font-size: 12.5px; line-height: 18px; color: var(--doux); font-variant-numeric: tabular-nums; }
+#intitule .sujet:has(> #ordre:not([hidden])) h2 { grid-column: 1; grid-row: 1; }
+#intitule #ordre { grid-column: 2; grid-row: 1; margin: 0; padding: 0; overflow: visible; font-size: 12px; }
+#intitule .sujet-an p:has(button) { display: flex; align-items: center; gap: 6px; }
+#intitule .sujet-an .sujet-court { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+#intitule .sujet-an p button { flex: none; color: var(--accent); font-weight: 500; } #intitule .sujet-an p button:hover { text-decoration: underline; text-underline-offset: 3px; }
+#intitule .sujet-page h2 span { display: inline; } #intitule .sujet-page .sous-titre-tete { margin-left: 8px; font-size: .75em; }
+#commun .ancre { min-width: 0; }
+#commun .bouton { gap: 8px; box-shadow: none; }
+#commun .bouton[aria-expanded="true"] { background: var(--appui); }
+#commun .bouton b { font-weight: 600; }
+#commun .bouton span span { color: var(--doux); font-weight: 400; }
+#commun .bouton em { background: var(--texte); color: var(--sur); font-weight: 600; font-variant-numeric: tabular-nums; }
+#commun svg { flex: none; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Les panneaux. Ils sont posés sous leur bouton, ou au bas de l'écran sur un téléphone (telephone.js les y déplace) : rien ici ne dépend de la ligne. */
+:is(#p-qui, #p-apparence) { width: 360px; font-size: 14px; text-align: left; user-select: none; -webkit-user-select: none; }
+#commun :is(#p-qui, #p-apparence) { max-height: calc(100dvh - 134px); }
+:is(#p-qui, #p-apparence).large { width: 420px; }
+:is(#p-qui, #p-apparence):focus { outline: none; }
+.p-tete { display: flex; align-items: center; gap: 6px; margin: -4px 0 10px; }
+.volet .p-tete h3 { margin: 0; font-size: 16px; font-weight: 600; letter-spacing: -.018em; white-space: nowrap; }
+:is(.p-x, .p-retour) { display: flex; align-items: center; justify-content: center; gap: 4px; height: 30px; border-radius: 8px; color: var(--doux); font-size: 13.5px; font-weight: 500; }
+:is(.p-x, .p-retour):hover { background: var(--survol); color: var(--texte); }
+.p-x { width: 30px; margin-left: auto; margin-right: -6px; }
+.p-retour { margin-left: -8px; padding: 0 8px 0 4px; }
+:is(#p-qui, #p-apparence) svg { flex: none; width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.volet > .p-titre { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin: 11px 0 5px; color: var(--texte); font-size: 13.5px; font-weight: 600; white-space: nowrap; }
+.p-titre small { overflow: hidden; color: var(--doux); font-size: 13px; font-weight: 400; text-overflow: ellipsis; }
+.p-grille { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
+.p-grille button { height: 30px; border: 1px solid var(--trait); border-radius: 8px; font-size: 13.5px; font-variant-numeric: tabular-nums; text-align: center; white-space: nowrap; }
+.p-grille button:hover { border-color: var(--trait2); background: var(--survol); }
+.p-grille button[aria-pressed="true"] { border-color: var(--texte); background: var(--texte); color: var(--sur); }
+.volet .p-segments button { flex: 1 1 auto; padding: 0 5px; font-size: 13.5px; font-variant-numeric: tabular-nums; text-align: center; }
+.volet .coupes { width: 100%; max-width: none; }
+.volet .coupes .cp-defile { flex: 1; }
+.volet .coupes .cp-defile button { flex: 1 0 calc(25% - 1px); }
+.p-ligne { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 36px; margin-top: 8px; white-space: nowrap; }
+button.p-ligne { width: calc(100% + 16px); margin: 4px -8px 0; padding: 0 8px; border-radius: 8px; }
+button.p-ligne:hover { background: var(--survol); }
+.p-ligne + .p-ligne { margin-top: 2px; }
+.p-val { display: flex; align-items: center; gap: 6px; color: var(--doux); font-size: 13.5px; }
+.p-val b { color: var(--texte); font-weight: 600; }
+.p-mini { flex: none; height: 30px; padding: 0 11px; border: 1px solid var(--trait); border-radius: 8px; font-size: 13.5px; font-weight: 500; white-space: nowrap; }
+.p-mini:hover { border-color: var(--trait2); background: var(--survol); }
+.p-mini.fort { border-color: var(--texte); background: var(--texte); color: var(--sur); }
+.p-mini.fort:enabled:hover { background: var(--plein); }
+.p-mini:disabled { opacity: .4; pointer-events: none; }
+.p-coches { margin-top: 9px; }
+:is(#p-qui, #p-apparence) .coche { min-height: 34px; white-space: nowrap; }
+.p-pied { position: sticky; z-index: 1; bottom: -14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 12px -14px -14px; padding: 9px 14px; border-top: 1px solid var(--trait); background: var(--carte); color: var(--doux); font-size: 13.5px; font-variant-numeric: tabular-nums; }
+.p-pied b { color: var(--texte); font-weight: 600; }
+/* « Certaines personnes » : beaucoup de choix, plus serrés. */
+:is(#p-qui, #p-apparence) .puces { gap: 4px; }
+:is(#p-qui, #p-apparence) .puces button { height: 28px; padding: 0 8px; font-size: 12.5px; }
+#p-qui.large .p-titre { margin: 8px 0 4px; }
+
+@media (pointer: coarse) {
+  .p-x { width: 44px; height: 44px; margin: -4px -12px -4px auto; }
+  .p-retour { height: 44px; }
+  .p-grille button { height: 40px; }
+  .p-mini, button.p-ligne, .p-ligne { min-height: 44px; }
+  :is(#p-qui, #p-apparence) .coche { min-height: 44px; }
+  :is(#p-qui, #p-apparence) .puces { gap: 8px 5px; }
+  :is(#p-qui, #p-apparence) .puces button { position: relative; height: 34px; }
+  :is(#p-qui, #p-apparence) .puces button::after { content: ''; position: absolute; inset: -4px 0; }
+}
+/* Fenêtre étroite ou téléphone : les panneaux prennent la largeur. */
+@media (max-width: 820px) and (orientation: portrait), (max-width: 820px) and (min-height: 501px), (max-width: 820px) and (pointer: fine), (max-width: 820px) and (pointer: none) {
+  #commun .ancre { position: static; }
+  :is(#p-qui, #p-apparence), :is(#p-qui, #p-apparence).large { position: fixed; z-index: 40; left: 8px; right: 8px; width: auto; }
+  #commun :is(#p-qui, #p-apparence) { top: calc(var(--tete) + 52px); max-height: calc(var(--vue) - var(--tete) - 64px); }
+}
+html.tel body > #bandeau { grid-area: 1 / 1; min-width: 0; }
+html.tel #commun { min-height: 49px; gap: 6px; padding: 2px 8px 2px 14px; }
+html.tel #intitule { flex: 1 1 0; margin: 0; }
+html.tel #intitule h2 { font-size: 15.5px; line-height: 20px; } html.tel #intitule p { font-size: 12px; line-height: 16px; }
+html.tel #commun .bouton { justify-content: center; gap: 6px; min-width: 44px; padding: 0 9px; }
+html.tel #b-apparence > svg:last-child { display: none; } /* la place manque : le chiffre passe avant la flèche */
+/* Sans titre (Familles, Vies), les deux boutons se partagent la ligne. */
+html.tel body:is([data-vue="noms"], [data-vue="vies"]) #intitule { display: none; }
+html.tel body:is([data-vue="noms"], [data-vue="vies"]) #commun .ancre { flex: 1 1 0; }
+html.tel body:is([data-vue="noms"], [data-vue="vies"]) #commun .bouton { width: 100%; }
+@media (max-width: 640px) {
+  #commun { gap: 6px; padding: 4px 10px; }
+  #commun .bouton { gap: 6px; padding: 0 10px; }
+  #b-apparence > svg:last-child { display: none; }
+  body:is([data-vue="noms"], [data-vue="vies"]) #intitule { display: none; }
+  body:is([data-vue="noms"], [data-vue="vies"]) #commun .ancre { flex: 1 1 0; }
+  body:is([data-vue="noms"], [data-vue="vies"]) #commun .bouton { width: 100%; justify-content: center; }
+}
+/* Debout, à côté du titre : « Qui » et les réglages en petit. */
+@media (orientation: portrait) {
+  html.tel body:not([data-vue="noms"], [data-vue="vies"]) :is(#b-qui span span, #b-qui > svg:last-child, #b-apparence b) { display: none; }
+}
+html.tel body.en-apercu > #bandeau { grid-row: 2; }
+/* Téléphone couché : le menu est à gauche, la bannière commence après lui. */
+@media (orientation: landscape) and (max-height: 500px) {
+  html.tel body > #bandeau { grid-area: 1 / 2; }
+  html.tel body.en-apercu > #bandeau { grid-area: 2 / 2; }
+}
+.volet .p-segments + :is(.groupe, .coche) { margin-top: 6px; }

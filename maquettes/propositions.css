@@ -1,0 +1,66 @@
+/* Les propositions : la liste d'un proche, les souvenirs sur les fiches, l'onglet « À valider » et son compte. */
+
+dialog:is(#miennes, #souvenir) { width: min(460px, calc(100vw - 24px)); max-height: calc(100dvh - 40px); padding: 20px; border: 1px solid var(--trait); border-radius: 16px; background: var(--carte); color: var(--texte); box-shadow: var(--ombre2); overflow: auto; }
+dialog:is(#miennes, #souvenir)::backdrop { background: rgba(8, 9, 11, .56); }
+:is(#miennes, #souvenir) .m-tete { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+:is(#miennes, #souvenir) h2 { margin: 0 0 8px; font-size: 18px; font-weight: 600; letter-spacing: -.02em; }
+:is(#miennes, #souvenir) [data-clore] { flex: none; width: 44px; height: 44px; margin: -10px -10px 0 0; border-radius: 10px; font-size: 22px; line-height: 1; color: var(--doux); }
+:is(#miennes, #souvenir) p { margin: 0 0 6px; }
+#miennes ul { margin: 12px 0 0; padding: 0; list-style: none; }
+#miennes li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; padding: 11px 0; border-top: 1px solid var(--trait); overflow-wrap: anywhere; }
+#miennes li > * { grid-column: 1; margin: 0; } #miennes li > .bouton { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+#miennes .doux { font-size: 13.5px; color: var(--doux); } #miennes .attente span { color: var(--texte); font-weight: 600; } #miennes .m-mot { font-size: 14px; }
+#souvenir label { display: block; margin-top: 12px; font-size: 13.5px; font-weight: 500; }
+#souvenir :is(textarea, input) { display: block; box-sizing: border-box; width: 100%; margin-top: 5px; padding: 9px 11px; border: 1px solid var(--trait2); border-radius: 10px; background: var(--champ); color: var(--texte); font: inherit; font-size: 16px; font-weight: 400; }
+#souvenir textarea { resize: vertical; min-height: 110px; }
+#souvenir .erreur { margin: 10px 0 0; color: var(--marque); font-size: 14px; } #souvenir .fort { width: 100%; min-height: 44px; margin-top: 16px; text-align: center; }
+
+#b-propositions { position: relative; flex: none; width: var(--h); height: var(--h); display: grid; place-items: center; border-radius: 10px; color: var(--doux); }
+#b-propositions:hover { background: var(--survol); color: var(--texte); }
+#b-propositions svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+#b-propositions em, #b-admin[data-n]:not([data-n=""])::after { position: absolute; top: 1px; right: 0; min-width: 16px; height: 16px; box-sizing: border-box; padding: 0 4px; border-radius: 8px; background: var(--texte); color: var(--sur); font: 600 11px/16px var(--police); font-style: normal; font-variant-numeric: tabular-nums; text-align: center; pointer-events: none; }
+#b-propositions em[hidden] { display: none; }
+#b-admin { position: relative; } #b-admin[data-n]:not([data-n=""])::after { content: attr(data-n); }
+
+.souvenirs { margin-top: 22px; }
+.souvenirs h3 { margin: 0 0 8px; font-size: 15px; font-weight: 600; }
+.souvenirs figure { margin: 0 0 14px; padding-left: 12px; border-left: 2px solid var(--trait2); overflow-wrap: anywhere; }
+.souvenirs blockquote { margin: 0; line-height: 1.5; } .souvenirs figcaption { margin-top: 3px; font-size: 13px; color: var(--doux); } .souvenirs figcaption .suite { margin-left: 8px; }
+.souvenirs .attente { margin-left: 6px; padding: 0 6px; border: 1px dashed var(--trait2); border-radius: 6px; white-space: nowrap; }
+.en-attente { margin: 0 0 14px; padding: 9px 12px; border: 1px dashed var(--trait2); border-radius: 10px; font-size: 13.5px; line-height: 1.45; }
+
+/* « À valider » */
+.page-admin .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.onglets .n { font-variant-numeric: tabular-nums; font-weight: 600; }
+.page-admin .a-valider:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin: 0 0 18px; padding: 12px 14px; border: 1px solid var(--trait2); border-radius: 12px; }
+.v-lot { margin-bottom: 30px !important; } .v-lot h3 span { color: var(--doux); font-weight: 400; }
+.v-lot ol { margin: 0; padding: 0; list-style: none; }
+.v-carte { margin-top: 12px; padding: 14px 16px; border: 1px solid var(--trait); border-radius: 14px; background: var(--carte); overflow-wrap: anywhere; }
+.page-admin .v-tete { margin-bottom: 8px; font-size: 13.5px; color: var(--doux); } .v-tete b { color: var(--texte); font-weight: 600; margin-right: 6px; }
+.v-carte .titre { margin: 0 0 6px; font-weight: 500; }
+.v-carte table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 14px; }
+.v-carte thead th { padding: 4px 10px 4px 0; text-align: left; font-size: 12.5px; font-weight: 500; color: var(--doux); }
+.v-carte tbody th { width: 26%; padding: 7px 10px 7px 0; text-align: left; vertical-align: top; font-weight: 500; }
+.v-carte td { padding: 7px 10px 7px 0; vertical-align: top; border-top: 1px solid var(--trait); } .v-carte tbody th { border-top: 1px solid var(--trait); }
+.v-carte thead th:first-child { width: 26%; } .v-carte td ul { margin: 0; padding-left: 16px; }
+.v-photo { margin: 8px 0; } .v-photo a { display: block; } .v-photo a img { display: block; max-width: 100%; max-height: 60dvh; border-radius: 10px; border: 1px solid var(--trait); }
+.v-photo figcaption { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 13px; color: var(--doux); } .v-photo figcaption img { width: 52px; height: 52px; object-fit: cover; border-radius: 50%; }
+.page-admin .v-ecart { margin-top: 8px; color: var(--marque); font-size: 14px; } .page-admin .v-note { margin-bottom: 8px; font-size: 13.5px; color: var(--doux); }
+.v-avis { margin: 10px 0 0; padding: 8px 12px 8px 28px; border: 1px solid var(--trait2); border-radius: 10px; font-size: 13.5px; }
+.v-actes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.v-actes .fort { height: var(--h); border: 0; font-size: 14px; padding: 0 15px; border-radius: 10px; background: var(--texte); color: var(--sur); }
+.v-retouche, .v-refus { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--trait); }
+.v-carte label { display: block; margin-top: 8px; font-size: 13px; font-weight: 500; }
+.v-carte :is(input, textarea, select) { display: block; box-sizing: border-box; width: 100%; margin-top: 4px; padding: 8px 10px; border: 1px solid var(--trait2); border-radius: 9px; background: var(--champ); color: var(--texte); font: inherit; font-size: 14.5px; font-weight: 400; }
+
+@media (pointer: coarse) {
+  .v-actes :is(.fort, .bouton) { min-height: 44px; } .v-carte :is(input, textarea, select) { font-size: 16px; min-height: 44px; }
+  .souvenirs .bouton, .souvenirs figcaption .suite, .en-attente .suite, #miennes .bouton { min-height: 44px; }
+}
+@media (max-width: 640px) {
+  /* avant puis proposé, l'un sous l'autre, chacun nommé */
+  .v-carte thead { display: none; } .v-carte table, .v-carte tbody, .v-carte tr, .v-carte tbody th, .v-carte td { display: block; width: auto; }
+  .v-carte tbody th { width: auto; padding-bottom: 0; } .v-carte td { border: 0; padding: 3px 0; } .v-carte td::before { content: attr(data-t) ' : '; color: var(--doux); font-size: 12.5px; }
+  .v-actes :is(.fort, .bouton) { flex: 1 1 auto; justify-content: center; text-align: center; }
+  .page-admin .onglets button { padding: 0 2px; font-size: min(13px, 3.3vw); } /* six onglets à tenir */
+}
