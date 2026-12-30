@@ -21,7 +21,7 @@ Variables utiles :
   - GENEALOGIE_ADMIN_USER     : identifiant admin initial en mode local (défaut : admin)
   - GENEALOGIE_ADMIN_PASSWORD : mot de passe admin initial en mode local (active le mode local)
   - GENEALOGIE_SESSION_SECRET : clé secrète des sessions en mode local (générée sinon)
-  - GENEALOGIE_HOTE           : nom de domaine public (ex. genea.exemple.fr)
+  - GENEALOGIE_HOTE           : nom de domaine public (ex. genealogie.exemple.fr)
   - GENEALOGIE_ECOUTE         : adresse d'écoute (défaut : 127.0.0.1 ; 0.0.0.0 en conteneur)
   - GENEALOGIE_MODIFS         : dossier du journal (défaut : donnees/modifs ; « lecture » ou « aucune »)
   - GENEALOGIE_CARTES         : dossier des fonds de carte PMTiles (optionnel)

@@ -564,7 +564,7 @@ class Http(AvecServeur):
         self.assertEqual(s.lire("/api/moi")[1], {"utilisateur": "local", "nom": "local", "admin": True, "modifiable": True, "version": 0})
 
     def test_en_tetes_forges(self):
-        s = self.lancer(GENEALOGIE_HOTE="genea.exemple.invalid", GENEALOGIE_ECOUTE="127.0.0.1", GENEALOGIE_MODIFS=str(self.dossier))
+        s = self.lancer(GENEALOGIE_HOTE="genealogie.exemple.invalid", GENEALOGIE_ECOUTE="127.0.0.1", GENEALOGIE_MODIFS=str(self.dossier))
         geste = {"version": 0, "gestes": [P("cyr", metier="Potier")]}
         sans = lambda *k: [(a, b) for a, b in ADMIN.items() if a not in k]
         faux = [
@@ -639,7 +639,7 @@ class Http(AvecServeur):
             self.assertEqual(s.demander("GET", chemin)[0], 404, chemin)
 
     def test_maisons_en_ligne(self):
-        s = self.lancer(GENEALOGIE_HOTE="genea.exemple.invalid", GENEALOGIE_ECOUTE="127.0.0.1")
+        s = self.lancer(GENEALOGIE_HOTE="genealogie.exemple.invalid", GENEALOGIE_ECOUTE="127.0.0.1")
         code, entetes, octets = s.demander("GET", "/donnees/maisons/manoir.jpg")
         self.assertEqual((code, entetes["content-type"], entetes["cache-control"], octets),
                          (200, "image/jpeg", "private, max-age=900, no-transform", JPEG))
@@ -835,7 +835,7 @@ class Venues(unittest.TestCase):
 
 
 class VenuesEnLigne(AvecServeur):
-    HOTE = "genea.exemple.invalid"
+    HOTE = "genealogie.exemple.invalid"
     ZOE = {"X-Forwarded-Preferred-Username": "zoe.testevuide", "X-Forwarded-User": "u-2", "X-Forwarded-Email": "z@exemple.invalid",
            "X-Forwarded-Groups": "role:genealogie-user", "User-Agent": IPHONE, "X-Forwarded-For": "203.0.113.7"}
 
@@ -916,7 +916,7 @@ def proche(qui):
 
 
 class Propositions(AvecServeur):
-    HOTE = "genea.exemple.invalid"
+    HOTE = "genealogie.exemple.invalid"
     ZOE, YANN = proche("zoe"), proche("yann")
 
     def setUp(self):
@@ -1310,7 +1310,7 @@ class Comptes(AvecServeur):
 
     def test_acces_coupe_tout_de_suite(self):
         """En ligne, bloquer ferme le site à la personne sans attendre la fin de sa session."""
-        app = self.lancer(GENEALOGIE_HOTE="genea.exemple.invalid", GENEALOGIE_ECOUTE="127.0.0.1", GENEALOGIE_MODIFS=str(self.dossier),
+        app = self.lancer(GENEALOGIE_HOTE="genealogie.exemple.invalid", GENEALOGIE_ECOUTE="127.0.0.1", GENEALOGIE_MODIFS=str(self.dossier),
                           COMPTES_URL=f"http://127.0.0.1:{self.service.port}", COMPTES_JETON=self.JETON)
 
         def entetes(qui, role="role:genealogie-user"):
@@ -1340,7 +1340,7 @@ class Comptes(AvecServeur):
         self.assertEqual((bloquer(True, "jamais.vu"), app.demander("GET", "/", entetes=entetes("jamais.vu"))[0]), (200, 403))  # un compte que l'on n'a pas créé
         bloquer(True)
         app.fermer()  # et cela tient après un redémarrage
-        app = self.lancer(GENEALOGIE_HOTE="genea.exemple.invalid", GENEALOGIE_ECOUTE="127.0.0.1", GENEALOGIE_MODIFS=str(self.dossier),
+        app = self.lancer(GENEALOGIE_HOTE="genealogie.exemple.invalid", GENEALOGIE_ECOUTE="127.0.0.1", GENEALOGIE_MODIFS=str(self.dossier),
                           COMPTES_URL=f"http://127.0.0.1:{self.service.port}", COMPTES_JETON=self.JETON)
         self.assertEqual(voir(), {403})
         self.assertEqual((bloquer(False), voir()), (200, {200}))
@@ -1642,7 +1642,7 @@ class GedcomEtImport(AvecServeur):
         self.assertEqual((ap2["echantillon"][0]["prenom"], ap2["echantillon"][0]["nom"]), ("Émile", "Château"))
 
     def test_sante_avec_hote_public(self):
-        s = self.lancer(GENEALOGIE_HOTE="genea.exemple.fr", GENEALOGIE_AUTH="local", GENEALOGIE_MODIFS=str(self.dossier))
+        s = self.lancer(GENEALOGIE_HOTE="genealogie.exemple.fr", GENEALOGIE_AUTH="local", GENEALOGIE_MODIFS=str(self.dossier))
         # /api/sante répond 200 sur loopback même sans l'en-tête Host public (HEALTHCHECK Docker)
         code, _, body = s.demander("GET", "/api/sante")
         self.assertEqual((code, json.loads(body)), (200, {"ok": True}))
