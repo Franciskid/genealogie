@@ -128,9 +128,43 @@ Les fichiers déposés dans `donnees/` (`armes.json`, `vies.json`, `personnalite
 | Photos de personnes | Ouvrez n'importe quelle fiche dans l'arbre et cliquez sur **Photo** (JPEG, PNG ou WebP, jusqu'à 12 Mo ; images et miniatures stockées dans `donnees/modifs/photos/`). |
 | Blasons héraldiques | Ajoutez un blason depuis la fiche d'une famille dans **Familles** (**Armoiries**), ou déclarez vos écus dans `donnees/armes.json` + `donnees/armes/` (modèle dans `exemple/armes.json`). |
 | Maisons de famille et récits | Rédigez vos récits depuis **Vies > + Écrire un récit**. Pour afficher vos maisons dans **Carte > Maisons de famille**, générez d'abord `donnees/carte.json` (voir la section Carte hors-ligne), puis déclarez chaque maison dans `donnees/vies.json` (`maisons`, avec au moins un résident dans `personnes: [{"id": "..."}]`) et placez ses photos dans `donnees/maisons/` (modèle dans `exemple/vies.json`). |
-| Personnalités et preuves | Renseignez `donnees/personnalites.json` (avec les `id` de vos fiches) + `donnees/portraits/` pour activer les médaillons sur l'arbre, et `donnees/sources/catalogue.json` + `donnees/sources/` pour **Preuves** (modèles complets dans `exemple/`). |
+| Personnalités | Renseignez `donnees/personnalites.json` (avec les `id` de vos fiches) + `donnees/portraits/` pour activer les médaillons sur l'arbre (modèle dans `exemple/personnalites.json`). |
+| Preuves et documents (acte de naissance, acte de vente, lettre) | Voir [Joindre un document à une personne](#3-joindre-un-document-à-une-personne-preuves). |
 
-### 3. Déposer directement `donnees/famille.json` sur disque (facultatif)
+### 3. Joindre un document à une personne (preuves)
+
+Une preuve est un document qui établit un fait : acte de naissance, contrat de mariage, acte de vente d'une maison, lettre. Elle apparaît sur la fiche de la personne et dans l'onglet **Preuves**, et s'ouvre dans la visionneuse.
+
+**Citer une source sans fichier** se fait dans le navigateur : ouvrez la fiche, modifiez-la, puis remplissez **Sources et certitude** (une adresse web facultative et ce que dit la source).
+
+**Joindre une copie** (scan ou PDF) se fait pour l'instant sur le disque, il n'y a pas encore de bouton d'envoi :
+
+1. Copiez le fichier dans `donnees/sources/`, par exemple `achat-maison-1912.pdf`. Formats affichés : `.jpg`, `.png` et `.pdf`, avec l'extension en minuscules (renommez `.jpeg` en `.jpg`).
+2. Décrivez-le dans `donnees/sources/catalogue.json` (créez le fichier s'il n'existe pas) :
+
+   ```json
+   [
+     {
+       "id": "achat-maison-1912",
+       "titre": "Acte de vente de la maison de Tours, 1912",
+       "url": "https://archives.famille.invalid/achat-maison-1912",
+       "date": "2026-01-15",
+       "etat": "Original conservé dans les papiers de famille",
+       "fichier": "achat-maison-1912.pdf",
+       "references": ["henri-moreau-1878"]
+     }
+   ]
+   ```
+
+   `references` liste les `id` des personnes concernées et `date` est le jour où vous avez consulté le document.
+3. Sur la fiche de chaque personne, ajoutez une source dans **Sources et certitude** avec exactement la même adresse, et ce que le document établit (« Achète la maison de Tours en 1912 »).
+4. Rechargez la page.
+
+L'adresse `url` est obligatoire, car c'est elle qui relie la fiche au document. Pour un papier de famille qui n'est pas en ligne, inventez-en une, unique par document. Si le nom de domaine contient `archives`, la preuve est classée dans **Acte d'archives**, sinon le plus souvent dans **Publication ou notice**.
+
+Pour une vignette, ajoutez une petite image JPEG dans `donnees/sources/vignettes/`, nommée comme le fichier suivi de `.jpg` (`achat-maison-1912.pdf.jpg`). Toute personne qui a accès à l'arbre peut ouvrir ces documents.
+
+### 4. Déposer directement `donnees/famille.json` sur disque (facultatif)
 
 Vous pouvez aussi placer directement votre arbre dans `donnees/famille.json` (format illustré dans `exemple/famille.json`). Les modifications faites dans l'interface ne réécrivent jamais ce fichier : elles s'ajoutent dans `donnees/modifs/journal.jsonl` et sont rejouées à la lecture.
 
