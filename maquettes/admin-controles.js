@@ -16,13 +16,14 @@ function bornesDate(brut) {
 // Rend les identifiants de ceux à qui il manque quelque chose, et les erreurs avec leur raison : { id, motifs: [{ quoi, avec }] }.
 // On n'accuse que ce qui reste faux quelles que soient les vraies dates à l'intérieur de leurs bornes.
 function controlerDonnees(brut, annee = new Date().getFullYear()) {
+  const documentees = new Set((brut?.documents || []).flatMap((d) => d.references));
   const gens = new Map((brut?.personnes || []).map((p) => [p.id, p])), sansDate = [], sansLieu = [], sansSource = [], erreurs = new Map(), nes = new Map(), morts = new Map();
   const accuser = (id, quoi, avec = null) => { if (!erreurs.has(id)) erreurs.set(id, []); const l = erreurs.get(id); if (!l.some((m) => m.quoi === quoi && m.avec === avec)) l.push({ quoi, avec }); };
   for (const p of gens.values()) {
     const n = p.naissance || {}, m = p.deces || {};
     if (!n.date && !m.date) sansDate.push(p.id);
     if (!n.lieu && !m.lieu && !(p.adresses || []).some((a) => a.lieu || a.adresse)) sansLieu.push(p.id);
-    if (!p.sources?.length) sansSource.push(p.id);
+    if (!p.sources?.length && !documentees.has(p.id)) sansSource.push(p.id);
     const ne = n.date ? bornesDate(n.date) : null, mort = m.date ? bornesDate(m.date) : null;
     if (ne) nes.set(p.id, ne); if (mort) morts.set(p.id, mort);
     if (ne && mort && mort[1] < ne[0]) accuser(p.id, 'Décès avant la naissance');

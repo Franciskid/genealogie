@@ -87,7 +87,7 @@ function vueDonnees(o) {
     const gs = e.gestes.map((g) => g.g);
     if (gs.includes('import')) return '<span class="d-badge imp">Import</span>';
     if (gs.includes('retirer')) return '<span class="d-badge suppr">Suppression</span>';
-    if (e.gestes.some((g) => g.neuf)) return '<span class="d-badge ajout">Ajout</span>';
+    if (gs.includes('document') || e.gestes.some((g) => g.neuf)) return '<span class="d-badge ajout">Ajout</span>';
     return '<span class="d-badge modif">Modification</span>';
   }
 

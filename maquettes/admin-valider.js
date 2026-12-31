@@ -5,7 +5,7 @@
 function vueValider(o) {
   const V = { d: null, ouvert: null, mode: '' };
   const CHOIX = { sexe: [['', 'non dit'], ['M', 'homme'], ['F', 'femme']], vivant: [['', 'non dit'], ['oui', 'oui'], ['non', 'non']], confiance: [['sure', 'sûr'], ['probable', 'probable'], ['possible', 'possible']] };
-  const LONGS = ['notes', 'biographie', 'histoire', 'origine', 'texte', 'doutes', 'sens', 'armes', 'pour', 'accroche'];
+  const LONGS = ['dit', 'notes', 'biographie', 'histoire', 'origine', 'texte', 'doutes', 'sens', 'armes', 'pour', 'accroche'];
   const trouver = (id) => V.d.propositions.find((p) => p.id === id);
 
   /* ---------- Une proposition ---------- */
@@ -27,7 +27,7 @@ function vueValider(o) {
     return `<div class="v-retouche">${champs.map(([i, k, v]) => {
       const valeur = typeof v === 'boolean' ? (v ? 'oui' : 'non') : v || '', attr = `data-i="${i}" data-k="${k}"`;
       const entree = CHOIX[k] ? `<select ${attr}>${CHOIX[k].map(([x, t]) => `<option value="${x}"${x === valeur ? ' selected' : ''}>${t}</option>`).join('')}</select>` : LONGS.includes(k) ? `<textarea ${attr} rows="4">${html(valeur)}</textarea>` : `<input type="text" ${attr} value="${html(valeur)}">`;
-      return `<label>${o.champ(k)}${entree}</label>`;
+      return `<label>${g.g === 'document' && k === 'date' ? 'Date du document' : o.champ(k)}${entree}</label>`;
     }).join('')}<div class="v-actes"><button type="button" class="fort" data-retouchee>Accepter avec ces retouches</button><button type="button" class="bouton" data-mode="">Ne rien changer</button></div></div>`;
   }
   function carte(p) {

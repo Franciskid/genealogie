@@ -70,7 +70,7 @@ if (fs.existsSync(vraies)) { // lecture seule, et rien de ces données n’est a
 }
 // Les scripts de la page partagent leurs noms : déclaré deux fois, un nom empêche tout un fichier de se charger.
 const page = fs.readFileSync(new URL('./index.html', import.meta.url), 'utf8');
-const scripts = [...page.matchAll(/<script[^>]*src="\/?([\w-]+\.js)"/g)].map((m) => new URL(m[1], import.meta.url)).filter((f) => fs.existsSync(f));
+const scripts = [...page.matchAll(/<script[^>]*src="\/?([\w-]+\.js)(?:\?[^"]*)?"/g)].map((m) => new URL(m[1], import.meta.url)).filter((f) => fs.existsSync(f));
 assert.ok(scripts.length > 10);
 new vm.Script(scripts.map((f) => fs.readFileSync(f, 'utf8')).join('\n;\n'));
 

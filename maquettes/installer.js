@@ -1,6 +1,6 @@
 // L'application s'installe : une icône sur l'écran d'accueil, et le site en plein écran (voir manifest.webmanifest et sw.js).
 (() => {
-  if ('serviceWorker' in navigator && isSecureContext) navigator.serviceWorker.register('/sw.js').catch(() => {});
+  if ('serviceWorker' in navigator && isSecureContext) navigator.serviceWorker.register('/sw.js?v=20261231a').catch(() => {});
 
   // La barre du téléphone prend la couleur du thème choisi sur le site.
   const barre = document.querySelector('meta[name="theme-color"]');

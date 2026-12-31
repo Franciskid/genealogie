@@ -1,3 +1,4 @@
+// Version 20261231a · aucun cache de fichiers ni de données.
 // L'application installée sur un téléphone ou un ordinateur. Elle lit toujours le site : rien de la famille n'est gardé
 // sur l'appareil, pour qu'un accès bloqué le soit aussi ici. Sans réseau, une page le dit simplement.
 const SANS_RESEAU = `<!DOCTYPE html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Pas de connexion</title>

@@ -19,7 +19,8 @@ propositions.jsonl (propositions.py) : ce que les proches proposent, et ce qu'on
   type « decision » : id, quand, proposition, qui, nom, decision (acceptee, acceptee_modifiee, refusee, retiree), mot, entree (n)
 
 photos.jsonl : chaque image reçue. type « photo », id, quand, qui, fichier (son empreinte, dans photos/), taille (grande
-  ou petite), octets.
+  ou petite), octets. Les dépôts de pièces portent le type « document » et un nom aléatoire dans documents/.
+  Le geste « document » du journal lie une seule copie à plusieurs fiches, sans en déduire une filiation.
 
 comptes.jsonl : les comptes des proches. id, quand, qui, action (creer, mot-de-passe, bloquer, debloquer ; autrefois
   suspendre, reprendre, retirer), identifiant, compte. Bloquer ne touche pas à Keycloak : c'est le site qui refuse.
@@ -221,6 +222,9 @@ RECIT = {"titre": T(300), "accroche": T(1000), "texte": T(60000), "epoque": T(10
          "confiance": CHOIX(*CONFIANCE, vide=False), "doutes": T(5000), "sources": LISTE(_SOURCE_TITREE, 100)}
 HONNEUR = {"quoi": T(500), "famille": CHOIX(*FAMILLES_HONNEUR, vide=False), "annee": T(20), "pour": T(2000),
            "confiance": CHOIX(*CONFIANCE, vide=False), "sources": LISTE(_SOURCE_TITREE, 100)}
+DOCUMENT = {"titre": T(300), "date": T(100), "dit": T(3000)}
+MAXI_DOCUMENT = 10 * 1024 * 1024
+DOCUMENT_RE = re.compile(r"doc-[0-9a-f]{32}\.(jpg|png|pdf)")
 PHOTO = {"legende": T(500), "annee": T(20), "source": T(500)}
 ARMES = {"fichier": T(200), "photo": T(100), "source": T(500), "texte": T(500)}
 SOUVENIR = {"texte": T(5000), "auteur": T(120)}
@@ -238,6 +242,7 @@ GESTES = {"personne": {"id", "neuf", "champs"}, "union": {"id", "neuf", "champs"
           "ordre": {"union", "enfants"}, "retirer": {"type", "id"}, "nom": {"nom", "champs"}, "renommer": {"de", "vers"},
           "armes": {"nom", "champs"}, "recit": {"id", "neuf", "champs"}, "metier": {"id", "champs"},
           "honneur": {"id", "cle", "neuf", "champs"}, "photo": {"id", "action", "fichier", "champs", "principale"},
+          "document": {"references", "fichier", "champs"},
           "souvenir": {"id", "cle", "neuf", "champs"}, "raison": {"id", "champs"}, "celebre": {"id", "champs"}}
 PHOTO_RE = re.compile(r"[0-9a-f]{64}\.(jpg|png|webp)")
 LISTES = {"sources", "adresses", "lieux", "reperes", "personnes", "faits"}
@@ -265,6 +270,7 @@ class Etat:
         self.base_exemple = set(base.get("_exemple") or ())
         self.famille = lu("famille", {"personnes": [], "unions": []})
         self.personnes = {p["id"]: p for p in self.famille["personnes"]}
+        self.documents = {}  # uniquement les pièces jointes par le journal
         self.unions = {u["id"]: u for u in self.famille["unions"]}
         noms = lu("noms", {"noms": [], "personnes": []})
         self.noms = noms
@@ -388,6 +394,8 @@ class Etat:
         if t == "souvenir":
             l = (self.personnes.get(g["id"]) or {}).get("souvenirs") or []
             return [(("souvenir", g["id"], g["cle"]), "champs", next((dict(x) for x in l if x.get("cle") == g["cle"]), None))]
+        if t == "document":
+            return [(("document", g["fichier"]), "document", g["fichier"] in self.documents)]
         if t == "import":
             return [(("import",), "compte", {"personnes": len(self.personnes), "unions": len(self.unions)})]
         pid, f, action = g["id"], g["fichier"], g["action"]
@@ -512,6 +520,7 @@ class Etat:
                 self.unions[uid]["enfants"].remove(i)
                 touchees.add(uid)
             del self.personnes[i]
+            self._filtrer_documents()
             self.retires.add(i)
             self.touche |= {"noms", "vies", "armes"}
         self.touche.add("famille")
@@ -654,6 +663,24 @@ class Etat:
                 photos[f].update(g.get("champs") or {})
         self.touche.add("famille")
 
+    def _document(self, g, touchees):
+        for pid in g["references"]:
+            self._exige(pid)
+        f = g["fichier"]
+        if f in self.documents:
+            raise Impossible("Ce document est déjà joint.")
+        self.documents[f] = {"id": f.rsplit(".", 1)[0], "fichier": f, "references": g["references"], **g["champs"]}
+        self.touche.add("famille")
+
+    def _filtrer_documents(self):
+        # Un identifiant réutilisé après suppression ne doit pas hériter d’une pièce.
+        for f, d in list(self.documents.items()):
+            ids = [i for i in d["references"] if i in self.personnes]
+            if not ids:
+                del self.documents[f]
+            elif ids != d["references"]:
+                self.documents[f] = {**d, "references": ids}
+
     def _souvenir(self, g, touchees):  # un récit court qu'un proche attache à une personne
         p = self._exige(g["id"])
         l = [x for x in p.get("souvenirs") or [] if x.get("cle") != g["cle"]]
@@ -679,6 +706,7 @@ class Etat:
             if premier_remplacement and "famille" in self.base_exemple:
                 self.photos = {}
                 self.choisies = {}
+                self.documents = {}
             if premier_remplacement:
                 if "noms" in self.base_exemple:
                     self.noms = {"noms": [], "personnes": []}
@@ -705,6 +733,8 @@ class Etat:
                 continue
             self.personnes[pid] = copy.deepcopy(p)
             self.retires.discard(pid)
+        if mode == "remplacer":
+            self._filtrer_documents()
         for u in g.get("unions") or []:
             uid = u.get("id")
             if not uid or uid in self.unions:
@@ -738,6 +768,8 @@ class Etat:
             photos = {k: v for k, v in photos.items() if v}
             if photos:
                 d["photos"] = photos
+            if self.documents:
+                d["documents"] = list(self.documents.values())
             return d
         if nom == "noms":
             return {**self.noms, "noms": list(self.fiches.values()), "personnes": [x for i, x in self.raisons.items() if i not in absent]}
@@ -1366,6 +1398,16 @@ class Modifs:
                 c = g["champs"] = lus(RAISON if t == "raison" else CELEBRE, fiche, "explication" if t == "raison" else "personnalité", obligatoire=False)
                 if t == "raison" and c is not None and not (c["texte"] if "texte" in c else (fiche or {}).get("texte")):
                     raise Refus(400, "Écrivez pourquoi cette personne porte ce nom.")
+            elif t == "document":
+                f, refs = g.get("fichier"), g.get("references")
+                if not isinstance(f, str) or not DOCUMENT_RE.fullmatch(f) or not (self.dossier / "documents" / f).is_file():
+                    raise Refus(400, "Ce document n’a pas été envoyé.")
+                if not isinstance(refs, list) or not 1 <= len(refs) <= 100:
+                    raise Refus(400, "Choisissez de 1 à 100 personnes.")
+                g["references"] = list(dict.fromkeys(ref(i) for i in refs))
+                c = g["champs"] = lus(DOCUMENT, None, "document")
+                if not c.get("titre") or not c.get("dit"):
+                    raise Refus(400, "Indiquez le titre et ce que le document établit.")
             elif t == "souvenir":
                 g["id"] = ref(g.get("id"))
                 if neuf:
@@ -1446,6 +1488,8 @@ class Modifs:
 
     def _libelle(self, etat: Etat, g: dict) -> str | None:
         t = g["g"]
+        if t == "document":
+            return ", ".join(etat.nom_de(i) for i in g["references"])
         if t in ("nom", "armes"):
             return g["nom"]
         if t == "renommer":
@@ -1596,6 +1640,8 @@ class Modifs:
                 return f"Personnalité : {x}"
             if t == "souvenir":
                 return f"Souvenir {'ajouté à la fiche' if c else 'retiré de la fiche'} {de(x)}"
+            if t == "document":
+                return f"Document ajouté pour {x} : {c['titre']}"
             if t == "import":
                 c_imp = g.get("compte") or {}
                 return f"Import {g.get('format', '').upper()} ({c_imp.get('personnes', 0)} personnes)"
@@ -1624,7 +1670,9 @@ class Modifs:
                         if nu and (nu in mot(e.get("resume") or "") or nu in mot(str(g.get("fichier") or "")) or nu in mot(" ".join(g.get("apercu") or []))):
                             return True
                         continue
-                    refs = [g.get("id"), g.get("union"), g.get("nom"), g.get("de"), g.get("vers"), *(g.get("enfants") or []),
+                    if g["g"] == "document" and nu and nu in mot(g["champs"]["titre"]):
+                        return True
+                    refs = [*(g.get("references") or []), g.get("id"), g.get("union"), g.get("nom"), g.get("de"), g.get("vers"), *(g.get("enfants") or []),
                             *[(g.get("champs") or {}).get(k) for k in ("pere", "mere")]]
                     if any(isinstance(x, str) and x.casefold() == cherche for x in refs) or (nu and nu in mot(str(g.get("libelle") or ""))):
                         return True
@@ -1708,6 +1756,8 @@ class Modifs:
                         objets["noms"].add(g.get("nom") or g["de"])
                     elif t == "recit":
                         objets["recits"].add(g["id"])
+                    elif t == "document":
+                        objets["personnes"].update(g["references"])
                     elif t == "photo":
                         objets["photos"].add(g["fichier"])
                     elif t == "import":
@@ -1766,10 +1816,36 @@ class Modifs:
             nom, cible = pour, self.dossier / "photos" / "petit" / pour
         else:
             raise Refus(400, "Il faut « grande », ou « petite » avec le nom de la grande déjà envoyée.")
+        self._deposer(cible, octets)
+        return {"fichier": nom}
+
+    def document_recevoir(self, octets: bytes, mime: str) -> dict:
+        self._exige_ecriture()
+        # Le nom original ne sert ni de chemin ni d'identifiant. Deux envois identiques
+        # doivent rester indépendants, notamment si l'un est encore à valider.
+        if len(octets) > MAXI_DOCUMENT:
+            raise Refus(413, "Le document dépasse 10 Mo.")
+        if (mime == "application/pdf" and re.match(rb"%PDF-[12]\.\d", octets)
+                and b"startxref" in octets[-1024:] and octets.rstrip().endswith(b"%%EOF")):
+            ext = "pdf"
+        elif (mime == "image/png" and octets.startswith(b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR")
+              and b"IDAT" in octets and octets.endswith(b"IEND\xae\x42\x60\x82")):
+            ext = "png"
+        elif (mime == "image/jpeg" and octets.startswith(b"\xff\xd8\xff")
+              and b"\xff\xda" in octets and octets.endswith(b"\xff\xd9")):
+            ext = "jpg"
+        else:
+            raise Refus(400, "Document illisible ou incomplet. Choisissez un PDF, un JPEG ou un PNG.")
+        nom = f"doc-{secrets.token_hex(16)}.{ext}"
+        self._deposer(self.dossier / "documents" / nom, octets)
+        return {"fichier": nom}
+
+    def _deposer(self, cible: Path, octets: bytes) -> None:
         with self.verrou:
             if not cible.exists():
                 attente = cible.with_name(f".{secrets.token_hex(8)}")
                 try:
+                    cible.parent.mkdir(mode=0o700, exist_ok=True)
                     fd = os.open(attente, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
                     with os.fdopen(fd, "wb") as f:
                         f.write(octets)
@@ -1780,7 +1856,6 @@ class Modifs:
                 except OSError:
                     attente.unlink(missing_ok=True)
                     raise Refus(503, "Impossible d’écrire sur le disque du serveur.")
-        return {"fichier": nom}
 
     def photo_chemin(self, fichier: str, petit: bool, admin: bool, attendues=frozenset()) -> Path | None:
         """Seulement les images que le journal nomme ; hors administration, celles qu'on montre.

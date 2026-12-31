@@ -1,0 +1,34 @@
+#contenu .joindre { margin: 0 0 10px; color: var(--accent); }
+#joindre { width: min(620px, calc(100vw - 24px)); max-height: calc(100dvh - 32px); padding: 20px; border: 1px solid var(--trait); border-radius: 16px; background: var(--carte); color: var(--texte); box-shadow: var(--ombre2); overflow: auto; overscroll-behavior: contain; }
+#joindre::backdrop { background: rgb(8 9 11 / .55); }
+#joindre form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+#joindre h2 { font-size: 20px; font-weight: 600; letter-spacing: -.025em; margin: 0 0 2px; }
+#joindre small { color: var(--doux); font-size: 13px; font-weight: 400; }
+#joindre .doc-tete, #joindre .doc-copie, #joindre .doc-fin { display: flex; align-items: center; gap: 12px; }
+#joindre .doc-tete { align-items: flex-start; justify-content: space-between; overflow-wrap: anywhere; }
+#joindre .doc-tete button { flex: none; width: 44px; height: 44px; margin: -10px -10px 0 0; border-radius: 10px; text-align: center; color: var(--doux); font-size: 24px; }
+#joindre .doc-tete button:hover { background: var(--creux); }
+#joindre .doc-copie { padding: 12px; border: 1px dashed var(--trait2); border-radius: 12px; }
+#joindre .doc-copie div { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+#joindre .doc-copie b { display: block; font-size: 14px; font-weight: 550; }
+#joindre .picto { width: 32px; height: 32px; color: var(--marque); }
+#joindre .doc-identite { display: grid; grid-template-columns: minmax(0, 2fr) minmax(160px, 1fr); gap: 12px; }
+#joindre label, #joindre legend { min-width: 0; font-size: 14px; font-weight: 550; }
+#joindre input[name], #joindre textarea { display: block; width: 100%; margin-top: 5px; padding: 9px 11px; border: 1px solid var(--trait); border-radius: 10px; background: var(--champ); font: 400 15px/1.45 var(--police); color: var(--texte); resize: vertical; }
+#joindre fieldset, #joindre legend { padding: 0; border: 0; margin: 0; min-width: 0; }
+#joindre .doc-gens { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+#joindre .doc-gens label { display: flex; align-items: center; gap: 6px; padding: 6px 12px 6px 8px; background: var(--champ); border-radius: 18px; font-weight: 450; overflow-wrap: anywhere; }
+#joindre input[type=checkbox] { width: 16px; height: 16px; flex: none; margin: 0; accent-color: var(--accent); }
+#joindre [data-plus] { color: var(--accent); font-weight: 500; font-size: 14px; padding: 6px; }
+#joindre .doc-cherche { margin-top: 10px; }
+#joindre .choix { position: static; width: 100%; max-height: 210px; margin-top: 5px; box-shadow: none; }
+#joindre [role=alert] { margin: 0; color: var(--marque); font-size: 14px; }
+#joindre .doc-fin { justify-content: flex-end; flex-wrap: wrap; border-top: 1px solid var(--trait); padding-top: 14px; }
+@media (max-width: 540px) {
+  #joindre { padding: 14px; }
+  #joindre .doc-identite { grid-template-columns: minmax(0, 1fr); }
+  #joindre .doc-copie { flex-wrap: wrap; }
+  #joindre .doc-copie button { width: 100%; justify-content: center; }
+  #joindre input[name], #joindre textarea, #joindre input[type=search] { font-size: 16px; }
+  #joindre .doc-fin button { flex: auto; text-align: center; justify-content: center; }
+}

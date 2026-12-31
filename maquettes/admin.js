@@ -87,6 +87,7 @@ const { montrerAdmin, adresseAdmin } = (() => {
   /* ---------- Ce qu'un geste a changé, en clair ---------- */
 
   const CHAMPS = {
+    dit: 'Ce que le document établit',
     prenom: 'Prénom', prenoms: 'Prénoms', nom: 'Nom', surnom: 'Surnom', sexe: 'Sexe', metier: 'Métier', notes: 'Notes', vivant: 'En vie', confiance: 'Confiance',
     'naissance.date': 'Date de naissance', 'naissance.lieu': 'Lieu de naissance', 'deces.date': 'Date de décès', 'deces.lieu': 'Lieu de décès', sources: 'Sources', biographie: 'Biographie', adresses: 'Adresses',
     pere: 'Père', mere: 'Mère', date: 'Date du mariage', lieu: 'Lieu', divorce: 'Divorce', accroche: 'Accroche', origine: 'Origine', histoire: 'Histoire', doutes: 'Doutes', sens: 'Sens', devise: 'Devise',
@@ -140,7 +141,7 @@ const { montrerAdmin, adresseAdmin } = (() => {
   const vignette = (dossier, f, alt) => (f ? `<a class="vignette" href="/donnees/${dossier}/${encodeURIComponent(f)}" target="_blank" rel="noopener"><img src="/donnees/${dossier}/${dossier === 'photos' ? 'petit/' : ''}${encodeURIComponent(f)}" alt="${alt}" loading="lazy"></a>` : '');
   const naissance = (p) => { const n = p?.naissance?.date || p?.['naissance.date']; return n ? `, né${p.sexe === 'F' ? 'e' : ''} en ${html(analyserDate(n).court)}` : ''; };
 
-  function phrase(g, k) { // [phrase, détail]
+  function phrase(g, k, annule = false) { // [phrase, détail]
     const c = g.champs, a = g.avant || {};
     switch (g.g) {
       case 'personne':
@@ -189,6 +190,11 @@ const { montrerAdmin, adresseAdmin } = (() => {
       }
       case 'raison': return [`Pourquoi ce nom : ${qui(g.id)}`, c ? ecarts(c, a, k) : neufs(a.champs || {}, k, ['id'])];
       case 'celebre': return [`${c ? 'Personnalité' : 'Retrait des personnalités'} : ${qui(g.id)}`, c ? ecarts(c, a, k) : ''];
+      case 'document': {
+        const lien = !annule;
+        const titre = lien ? `<a href="/donnees/documents/${encodeURIComponent(g.fichier)}" target="_blank" rel="noopener">${html(c.titre)}</a>` : html(c.titre);
+        return [`Document pour ${g.references.map(qui).join(', ')}`, `<p>${titre}${c.date ? ' · ' + html(c.date) : ''}</p><p>${html(c.dit)}</p>`];
+      }
       case 'photo': {
         const titre = { ajouter: `Photo ajoutée pour ${qui(g.id)}`, principale: `Photo principale choisie pour ${qui(g.id)}`, legender: `Légende d’une photo ${deQui([g.id])}`, masquer: `Photo masquée pour ${qui(g.id)}` }[g.action];
         return [titre, `<div class="vignettes">${vignette('photos', g.fichier, `Photo ${html(de(nomTexte(g.id)))}`)}<div>${g.action === 'legender' ? ecarts(c, a, k) : c ? neufs(c, k) : ''}</div></div>`];
@@ -214,9 +220,9 @@ const { montrerAdmin, adresseAdmin } = (() => {
       default: return [html(g.g), ''];
     }
   }
-  const GENRES = [['', 'Tous les changements'], ['imports', 'Imports de données'], ['personnes', 'Personnes'], ['familles', 'Familles'], ['photos', 'Photos'], ['noms', 'Noms et armoiries'], ['vies', 'Récits et honneurs'], ['retours', 'Annulations']];
+  const GENRES = [['', 'Tous les changements'], ['imports', 'Imports de données'], ['personnes', 'Personnes'], ['familles', 'Familles'], ['documents', 'Documents'], ['photos', 'Photos'], ['noms', 'Noms et armoiries'], ['vies', 'Récits et honneurs'], ['retours', 'Annulations']];
   const genreDe = (g) => (g.g === 'import' ? 'imports' : g.g === 'personne' || (g.g === 'retirer' && g.type === 'personne') ? 'personnes' : ['union', 'enfant', 'ordre'].includes(g.g) || (g.g === 'retirer' && g.type === 'union') ? 'familles'
-    : g.g === 'photo' ? 'photos' : ['nom', 'renommer', 'armes', 'raison'].includes(g.g) ? 'noms' : 'vies');
+    : g.g === 'document' ? 'documents' : g.g === 'photo' ? 'photos' : ['nom', 'renommer', 'armes', 'raison'].includes(g.g) ? 'noms' : 'vies');
   const genresDe = (e) => (e.gestes ? new Set(e.gestes.map(genreDe)) : new Set(['retours']));
 
   /* ---------- Le journal, lu par morceaux ---------- */
@@ -391,7 +397,7 @@ const { montrerAdmin, adresseAdmin } = (() => {
     if (annulation) corps = `<p class="titre">${html(titre(e))}</p>${e.annule.length > 1 ? `<p class="doux">${pluriel(e.annule.length, 'changement')}</p>` : ''}`;
     else {
       const tous = ouvertes.has(e.n) || e.gestes.length <= 4, vus = tous ? e.gestes : e.gestes.slice(0, 3);
-      corps = `${vus.map((g, i) => { const [p, d] = phrase(g, `${e.n}-${i}`), perdu = !e.annulee && e.sans_effet.find((x) => x.geste === i); return `<div class="geste"><p class="titre">${p}</p>${d}${perdu ? `<p class="perdu">Ne s’applique plus : ${html(perdu.raison)}</p>` : ''}</div>`; }).join('')}${tous ? (e.gestes.length > 4 ? `<button type="button" class="suite" data-moins="${e.n}">Replier</button>` : '') : `<button type="button" class="suite" data-tous="${e.n}">Voir les ${e.gestes.length - 3} autres changements</button>`}`;
+      corps = `${vus.map((g, i) => { const [p, d] = phrase(g, `${e.n}-${i}`, e.annulee), perdu = !e.annulee && e.sans_effet.find((x) => x.geste === i); return `<div class="geste"><p class="titre">${p}</p>${d}${perdu ? `<p class="perdu">Ne s’applique plus : ${html(perdu.raison)}</p>` : ''}</div>`; }).join('')}${tous ? (e.gestes.length > 4 ? `<button type="button" class="suite" data-moins="${e.n}">Replier</button>` : '') : `<button type="button" class="suite" data-tous="${e.n}">Voir les ${e.gestes.length - 3} autres changements</button>`}`;
     }
     const par = e.annulee && H.entrees.find((x) => x.n === e.annulee_par);
     return `<li class="entree${e.annulee ? ' annulee' : ''}${annulation ? ' retour' : ''}${choisis.has(e.n) ? ' choisie' : ''}" data-n="${e.n}">

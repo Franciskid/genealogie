@@ -1069,6 +1069,75 @@ class Propositions(AvecServeur):
         for gestes in ([{"g": "personne"}], [{"g": "eval", "id": "cyr"}], "x", [], [P("cyr", metier="x")] * 101):
             self.assertEqual(self.s.ecrire("/api/propositions", {"gestes": gestes, "version": 2}, self.ZOE)[0], 400)
 
+    def test_document_et_reutilisation_identifiant(self):
+        etat = modifs.Etat({"famille": modifs.dumps(FAMILLE)})
+        geste = {"g": "document", "fichier": "doc-test.pdf", "references": ["cyr", "dora"], "champs": {"titre": "Acte", "dit": "Vente"}}
+        etat.appliquer(geste, set())
+        etat.appliquer({"g": "retirer", "type": "personne", "id": "dora"}, set())
+        self.assertEqual(etat.document("famille")["documents"][0]["references"], ["cyr"])
+        etat.appliquer({"g": "import", "mode": "remplacer", "personnes": []}, set())
+        etat.appliquer({"g": "import", "mode": "remplacer", **FAMILLE}, set())
+        self.assertNotIn("documents", etat.document("famille"))
+
+    def test_document_commun(self):
+        pdf = b"%PDF-1.4\n1 0 obj\n<< /Type /Catalog >>\nendobj\nstartxref\n9\n%%EOF\n"
+        envoyer = lambda b, mime="application/pdf": self.s.ecrire("/api/documents", entetes=ADMIN, corps=b, genre=mime)
+        for faux in (b"<html>", b"%PDF-1.4\n", PNG):
+            self.assertEqual(envoyer(faux)[0], 400)
+        self.assertEqual(envoyer(pdf, "image/png")[0], 400)
+        self.assertEqual(envoyer(pdf + bytes(10 * 1024 * 1024))[0], 413)
+        self.assertEqual(self.s.ecrire("/api/documents", corps=pdf, genre="application/pdf")[0], 403)
+        self.assertEqual(self.s.ecrire("/api/documents", entetes=ADMIN, corps=pdf, genre="application/pdf", sans=["Origin"])[0], 403)
+        code, r = envoyer(pdf)
+        self.assertEqual(code, 200, r)
+        f = r["fichier"]
+        url = "/donnees/documents/" + f
+        self.assertEqual(self.s.demander("GET", url, entetes=ADMIN)[0], 404)
+        g = {"g": "document", "fichier": f, "references": ["cyr", "dora", "cyr"],
+             "champs": {"titre": "Acte de vente", "dit": "Achètent une maison", "date": "vers 1960"}}
+        def joindre(**plus):
+            return self.s.ecrire("/api/modifs", {"gestes": [{**g, **plus}], "version": 0}, ADMIN)
+        for invalide in ({"references": []}, {"references": ["cyr", "absent"]}, {"champs": {"titre": "Acte"}},
+                         {"fichier": "../" + f}, {"champs": {"titre": " ", "dit": "x"}}):
+            self.assertEqual(joindre(**invalide)[0], 400)
+        self.assertEqual(joindre()[0], 200)
+        doc, = self.famille()[0]["documents"]
+        self.assertEqual(doc["references"], ["cyr", "dora"])
+        self.assertEqual(self.gens((), "dora")["sources"], [])
+        self.assertEqual(self.s.lire("/api/journal?cible=dora", ADMIN)[1]["total"], 1)
+        self.assertEqual(self.s.lire("/api/revenir?n=0", ADMIN)[1]["compte"]["personnes"], 2)
+        code, h, corps = self.s.demander("GET", url)
+        self.assertEqual((code, h["content-type"], corps), (200, "application/pdf", pdf))
+        self.assertIn("no-store", h["cache-control"])
+        self.assertEqual(self.s.demander("GET", "/donnees/modifs/documents/" + f)[0], 404)
+        self.assertEqual(self.s.ecrire("/api/annuler", {"ns": [1]}, ADMIN)[0], 200)
+        self.assertNotIn("documents", self.famille()[0])
+        self.assertEqual(self.s.demander("GET", url)[0], 404)
+        self.assertEqual(self.s.ecrire("/api/annuler", {"ns": [2]}, ADMIN)[0], 200)
+        self.assertEqual(self.s.demander("GET", url)[2], pdf)
+
+    def test_document_prive_avant_validation(self):
+        for decision in ("refuser", "retirer", "accepter"):
+            png = PNG[:8] + b"\0\0\0\rIHDR" + b"IDAT" + b"IEND\xaeB`\x82"
+            code, r = self.s.ecrire("/api/documents", entetes=self.ZOE, corps=png, genre="image/png")
+            self.assertEqual(code, 200)
+            f = r["fichier"]
+            g = {"g": "document", "fichier": f, "references": ["cyr", "dora"], "champs": {"titre": "Lettre", "dit": "Un voyage"}}
+            self.proposer(self.YANN, g, attendu=400)
+            pid = self.proposer(self.ZOE, g)["proposition"]
+            self.assertEqual(self.famille(self.ZOE)[0]["documents"][0]["fichier"], f)
+            self.assertNotIn("documents", self.famille(self.YANN)[0])
+            voir = lambda qui: self.s.demander("GET", "/donnees/documents/" + f, entetes=qui)[0]
+            self.assertEqual([voir(q) for q in (self.ZOE, ADMIN, self.YANN, ())], [200, 200, 404, 404])
+            if decision == "retirer":
+                self.assertEqual(self.s.ecrire("/api/propositions/retirer", {"id": pid}, self.ZOE)[0], 200)
+            elif decision == "accepter":
+                self.decider(decision, pid, retouches=[{"proposition": pid, "i": 0, "champs": {"titre": "Lettre de voyage"}}])
+                self.assertEqual(self.famille()[0]["documents"][0]["titre"], "Lettre de voyage")
+            else:
+                self.decider(decision, pid)
+            self.assertEqual([voir(q) for q in (self.ZOE, ADMIN, self.YANN, ())], [200 if decision == "accepter" else 404] * 4)
+
     def test_photos_en_attente(self):
         envoi = lambda qui, octets, **h: self.s.ecrire("/api/photos", entetes={**qui, "X-Taille": "grande", **h}, corps=octets, genre="image/png")
         code, r = envoi(self.ZOE, PNG)

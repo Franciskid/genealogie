@@ -76,7 +76,7 @@ async function envoyee(r, ancre) {
 }
 // Ce que le serveur a accepté s'applique à la copie déjà chargée : rien de gros à retélécharger.
 async function appliquer(gestes, r, ancre) {
-  if (r.version !== ED.version + 1 || gestes.some((g) => g.g === 'souvenir')) { await rechargerDonnees({ ancre }); return; } // d'autres ont changé des choses entre-temps, ou un souvenir : le serveur lui donne sa clé
+  if (r.version !== ED.version + 1 || gestes.some((g) => ['souvenir', 'document'].includes(g.g) || (g.g === 'retirer' && documentsParPersonne.has(g.id)))) { await rechargerDonnees({ ancre }); return; } // d'autres ont changé des choses entre-temps, ou un souvenir : le serveur lui donne sa clé
   ED.version = r.version;
   const brut = chargerFamille.lu, ids = r.ids || {};
   rejouerLocalement(brut, gestes, ids);
@@ -114,7 +114,7 @@ function reconstruire(structurel, ancre) {
     const par = new Map(F.map((u) => [u.id, u])); for (const u of neuf.F) Object.assign(par.get(u.id), u);
     for (const p of P.values()) if (p.unions.length > 1) p.unions.sort((a, b) => (a.annee != null && b.annee != null ? a.annee - b.annee : 0));
   }
-  MAISONS = construireMaisons(P, F); poserCelebres(); poserVies(); poserArmes(); poserPhotos(); ED.dicos = {};
+  MAISONS = construireMaisons(P, F); poserCelebres(); poserVies(); poserArmes(); poserPhotos(); poserDocuments(); ED.dicos = {};
   construireParNom(); construireIndex(); comptes.clear(); typesDe.m = null; calculerChemins.dernier = null; monde.mesures.clear(); bulle.dataset.cle = ''; bulle.hidden = bulle2.hidden = true;
   if (etat.nom && !parNom.has(etat.nom)) etat.nom = ED.renomme[etat.nom] || null;
   if (nomOuvert && !parNom.has(nomOuvert)) nomOuvert = ED.renomme[nomOuvert] ? chefDe(ED.renomme[nomOuvert]) : null;
@@ -717,6 +717,7 @@ function decorerFiche() {
   for (const t of $$('#contenu h3[data-union]')) t.insertAdjacentHTML('beforeend', crayon('ligne', 'Modifier ce mariage', ` data-champ-ed="union" data-union="${html(t.dataset.union)}"`));
   for (const t of $$('#contenu [data-bloc]')) t.insertAdjacentHTML('beforeend', t.dataset.bloc === 'raison' ? crayon('ligne', 'Modifier cette explication', ' data-champ-ed="raison"') : crayon('ligne', 'Modifier ce qu’on dit de cette personnalité', ' data-champ-ed="celebre"'));
   for (const t of $$('#contenu [data-panneau]')) t.insertAdjacentHTML('beforeend', crayon('fiche', t.dataset.panneau === 'famille' ? 'Modifier la famille' : 'Modifier les sources et la certitude', ` data-section="${t.dataset.panneau}"`));
+  $('#contenu h3[data-panneau="sources"]')?.insertAdjacentHTML('afterend', '<button type="button" class="bouton joindre" data-ed="document">＋ Ajouter un document</button>');
   for (const t of $$('#contenu li[data-honneur]')) t.insertAdjacentHTML('beforeend', crayon('honneur', 'Modifier cet honneur', ` data-qui="${html(id)}" data-cle="${html(t.dataset.honneur)}"`));
   for (const t of $$('#contenu .vers-recit')) avecCrayon(t, 'recit', 'Modifier ce récit', ` data-qui="${html(t.dataset.lire)}"`);
   const pere = p.famille?.pere, autreNom = p.nom && pere && P.get(pere).nom && !maisonDe(p.nom).includes(P.get(pere).nom); // il ne porte pas le nom de son père : on peut dire pourquoi
@@ -734,8 +735,9 @@ function decorerFiche() {
 function menuAjout(b) {
   const deja = $('#ed-menu'); if (deja) { fermerAjout(); return; }
   const id = etat.choisi, m = document.createElement('div'); m.id = 'ed-menu'; m.setAttribute('role', 'menu'); m.innerHTML = peutAjouter(id).map((q) => `<button type="button" role="menuitem" data-quoi="${q}">${maj(QUOI[q])}</button>`).join('');
+  m.insertAdjacentHTML('beforeend', '<button type="button" role="menuitem" data-quoi="document">Document</button>');
   document.body.append(m); const r = b.getBoundingClientRect(); m.style.left = `${Math.max(8, Math.min(r.left, innerWidth - m.offsetWidth - 8))}px`; m.style.top = `${r.bottom + 6 + m.offsetHeight > innerHeight ? r.top - m.offsetHeight - 6 : r.bottom + 6}px`; b.setAttribute('aria-expanded', 'true');
-  m.onclick = (e) => { const q = e.target.closest('[data-quoi]'); if (q) { fermerAjout(); ajouter(id, q.dataset.quoi); } };
+  m.onclick = (e) => { const q = e.target.closest('[data-quoi]'); if (q) { fermerAjout(); if (q.dataset.quoi === 'document') joindreDocument(id); else ajouter(id, q.dataset.quoi); } };
   m.onkeydown = (e) => { e.stopPropagation(); const l = $$('button', m), i = l.indexOf(document.activeElement); if (e.key === 'Escape') { fermerAjout(); b.focus(); } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); l[(i + (e.key === 'ArrowDown' ? 1 : -1) + l.length) % l.length].focus(); } else if (e.key === 'Tab') fermerAjout(); };
   $('button', m).focus();
 }
@@ -780,6 +782,7 @@ function clicPage(e) {
   const t = e.target.closest?.('[data-ajout]'); if (t) { e.preventDefault(); e.stopPropagation(); ajouter(t.dataset.ajout, t.dataset.quoi); return; }
   const b = e.target.closest?.('button[data-ed]'); if (!b || (b.closest('form[data-cle]') && !b.dataset.ed.startsWith('ligne-'))) return; e.preventDefault(); e.stopPropagation(); const x = b.dataset;
   if (x.ed === 'fiche') ouvrirPanneau({ sorte: 'personne', id: etat.choisi, section: x.section });
+  else if (x.ed === 'document') joindreDocument(etat.choisi);
   else if (x.ed === 'menu-ajout') menuAjout(b);
   else if (x.ed === 'fiche-photos') { if (imagesDe(etat.choisi).length) ouvrirPanneau({ sorte: 'personne', id: etat.choisi, section: 'photos' }); else choisirPhotos(etat.choisi); }
   else if (x.ed === 'ligne') { if (petit()) volet(true); if (ED.ligne) { ED.ligne = null; remplir(); queueMicrotask(() => editerLigne(x.champEd, x.union, x.nom)); } else editerLigne(x.champEd, x.union, x.nom); }

@@ -1,7 +1,7 @@
 // Repérer (« Certaines personnes ») : un seul filtre pour l'arbre, les noms et les statistiques. Dans un même groupe les choix s'ajoutent, d'un groupe à l'autre ils se croisent.
 
-const TYPES = { acte: 'Acte d’archives', insee: 'Fichier de l’Insee', livre: 'Publication ou notice', avis: 'Avis de décès', arbre: 'Arbre en ligne', temoin: 'Sources familiales' };
-const ORDRE_PREUVES = ['acte', 'insee', 'livre', 'avis', 'temoin', 'arbre'];
+const TYPES = { document: 'Document familial', acte: 'Acte d’archives', insee: 'Fichier de l’Insee', livre: 'Publication ou notice', avis: 'Avis de décès', arbre: 'Arbre en ligne', temoin: 'Sources familiales' };
+const ORDRE_PREUVES = ['document', 'acte', 'insee', 'livre', 'avis', 'temoin', 'arbre'];
 let CATALOGUE = [], parUrl = new Map(), parFiche = new Map();
 
 function typeDe(url) { // la nature d'une preuve se lit dans son adresse
@@ -17,12 +17,29 @@ async function chargerCatalogue() {
   try { const r = await fetch('/donnees/sources/catalogue.json', { cache: 'no-store' }); if (r.ok) CATALOGUE = await r.json(); } catch {}
   parUrl = new Map(CATALOGUE.map((e) => [e.url, e])); parFiche = new Map(CATALOGUE.map((e) => [e.id, e]));
 }
+// Les pièces jointes suivent la version du journal, y compris les propositions de l’auteur.
+const documentsParPersonne = new Map();
+function poserDocuments() {
+  CATALOGUE = CATALOGUE.filter((e) => !e.joint);
+  documentsParPersonne.clear();
+  for (const d of chargerFamille.lu.documents || []) {
+    const e = { ...d, joint: true };
+    CATALOGUE.push(e);
+    for (const id of e.references) {
+      if (!P.has(id)) continue;
+      if (!documentsParPersonne.has(id)) documentsParPersonne.set(id, []);
+      documentsParPersonne.get(id).unshift({ type: 'document', piece: e, dit: e.dit, de: 'elle' });
+    }
+  }
+  parFiche = new Map(CATALOGUE.map((e) => [e.id, e]));
+  piecesVisibles.m = paire.m = null;
+}
 const pieceDe = (s) => (s.url ? parUrl.get(s.url) || null : null);
 // Les preuves d'une personne : les siennes, puis celles de ses unions et de sa filiation.
 function preuvesDe(id) {
   const p = P.get(id), vues = new Map(), prendre = (s, de) => { const k = s.url || `t:${s.dit}`; if (!vues.has(k)) vues.set(k, { ...s, type: typeDe(s.url), piece: pieceDe(s), de }); };
   p.sources.forEach((s) => prendre(s, 'elle')); p.famille?.sources.forEach((s) => prendre(s, 'filiation')); p.unions.forEach((u) => u.sources.forEach((s) => prendre(s, 'union')));
-  return trierPreuves([...vues.values()]);
+  return trierPreuves([...(documentsParPersonne.get(id) || []), ...vues.values()]);
 }
 const trierPreuves = (t) => t.sort((a, b) => ORDRE_PREUVES.indexOf(a.type) - ORDRE_PREUVES.indexOf(b.type) || Boolean(b.piece?.fichier) - Boolean(a.piece?.fichier));
 // Ce qui établit qu'un enfant est bien celui de ses parents. Le fichier de l'Insee n'en dit rien.
@@ -32,7 +49,7 @@ const preuvesFiliation = (enfant) => {
   return trierPreuves([...dites(f.sources), ...dites(p.sources)].filter((s) => { const k = s.url || s.dit; return !vu.has(k) && vu.add(k); }).map((s) => ({ ...s, type: typeDe(s.url), piece: pieceDe(s) }))).sort((a, b) => parle(b) - parle(a));
 };
 
-const typesDe = (id) => { typesDe.m ||= new Map(); if (!typesDe.m.has(id)) typesDe.m.set(id, new Set(P.get(id).sources.map((s) => typeDe(s.url)))); return typesDe.m.get(id); };
+const typesDe = (id) => { typesDe.m ||= new Map(); if (!typesDe.m.has(id)) typesDe.m.set(id, new Set([...P.get(id).sources.map((s) => typeDe(s.url)), ...(documentsParPersonne.has(id) ? ['document'] : [])])); return typesDe.m.get(id); };
 const motsDuNom = (nom) => plat(nom).split(/\s+/).filter((m) => m.length > 2 && !['des', 'les', 'del'].includes(m));
 const memeNom = (id, ref) => { const a = motsDuNom(P.get(ref).nom), b = motsDuNom(P.get(id).nom); return b.length > 0 && b.every((x) => a.includes(x)); };
 const parente = (id) => { parente.m ||= new Map(); if (!parente.m.has(id)) parente.m.set(id, lienDeSang(etat.moi, id)); return parente.m.get(id); };
@@ -67,10 +84,10 @@ const FILTRES = [
   ]],
   ['Preuves', [
     ['acte', () => 'Acte d’archives', (id) => typesDe(id).has('acte')],
-    ['copie', () => 'Copie du document', (id) => P.get(id).sources.some((s) => pieceDe(s)?.fichier)],
+    ['copie', () => 'Copie du document', (id) => documentsParPersonne.has(id) || P.get(id).sources.some((s) => pieceDe(s)?.fichier)],
     ['insee', () => 'Fichier de l’Insee', (id) => typesDe(id).has('insee')],
     ['arbre', () => 'Arbre en ligne seulement', (id) => typesDe(id).size === 1 && typesDe(id).has('arbre')],
-    ['temoin', () => 'Sources familiales uniquement', (id) => typesDe(id).size === 1 && typesDe(id).has('temoin')],
+    ['temoin', () => 'Sources familiales uniquement', (id) => typesDe(id).size > 0 && [...typesDe(id)].every((t) => t === 'temoin' || t === 'document')],
   ]],
   ['À compléter', [
     ['doute', () => 'À confirmer', (id) => P.get(id).confiance === 'possible'],

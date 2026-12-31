@@ -404,6 +404,22 @@ class LocalGenealogieHandler(BaseHTTPRequestHandler):
                           plus={"X-Genealogie-Version": str(version)})
             return
         nom = chemin.rsplit("/", 1)[-1]
+        if chemin == f"/donnees/documents/{nom}":
+            cible = self.server.propositions.chemin_document(nom, self._proche(), self._qui()[2])
+            try:
+                if not cible or cible.is_symlink() or not cible.is_file():
+                    self.send_error(404, "Not Found")
+                    return
+                body = cible.read_bytes()
+            except OSError:
+                self.send_error(404, "Not Found")
+                return
+            self._entetes(200, PREUVES_MIME[cible.suffix], len(body), "private, no-store, no-transform",
+                          "default-src 'none'; frame-ancestors 'self'; base-uri 'none'; form-action 'none'",
+                          {"Content-Disposition": f'inline; filename="{nom}"'})
+            if not head_only:
+                self.wfile.write(body)
+            return
         if chemin.startswith("/donnees/photos/") or (chemin == f"/donnees/armes/{nom}" and modifs.PHOTO_RE.fullmatch(nom)):
             self._photo(chemin, nom, head_only)
             return
@@ -745,7 +761,7 @@ class LocalGenealogieHandler(BaseHTTPRequestHandler):
         action = re.fullmatch(r"/api/comptes/([A-Za-z0-9-]{1,64})/mot-de-passe", chemin)
         lectures = ("/api/moi", "/api/journal", "/api/revenir", "/api/avant", "/api/photos", "/api/comptes", "/api/visites", "/api/propositions",
                     "/api/donnees/etat", "/api/donnees/export")
-        ecritures = ("/api/modifs", "/api/photos", "/api/annuler", "/api/revenir", "/api/comptes", "/api/acces", "/api/presence",
+        ecritures = ("/api/documents", "/api/modifs", "/api/photos", "/api/annuler", "/api/revenir", "/api/comptes", "/api/acces", "/api/presence",
                      "/api/propositions", "/api/propositions/retirer", "/api/propositions/decider",
                      "/api/donnees/apercevoir", "/api/donnees/importer", "/api/donnees/vider")
         if not (chemin in lectures or chemin in ecritures or action):
@@ -767,6 +783,10 @@ class LocalGenealogieHandler(BaseHTTPRequestHandler):
                 raise modifs.Refus(400, "Demande illisible.")
             self._noter(min(max(vues, 0), 500) if type(vues) is int else 0)
             self._json(200, {})
+            return
+        if chemin == "/api/documents" and (admin or proche):
+            self._controle(("application/pdf", "image/jpeg", "image/png"))
+            self._json(200, props.recevoir_document(self._corps(modifs.MAXI_DOCUMENT), self.headers.get_content_type(), proche or utilisateur, admin))
             return
         if proche and self._proposer(methode, chemin, proche):
             return

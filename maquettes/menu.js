@@ -168,7 +168,7 @@ ajouterActions('recit', ({ id }) => {
 
 ajouterActions('preuve', ({ piece }) => {
   const e = parFiche.get(piece); if (!e) return [];
-  const gens = gensDeLaPiece(detailDe(e) || e), fichier = e.fichier && `/donnees/sources/${encodeURIComponent(e.fichier)}`;
+  const gens = gensDeLaPiece(detailDe(e) || e), fichier = adressePiece(e);
   return [
     { groupe: 'ouvrir', texte: 'Ouvrir le document', icone: 'document', raccourci: '↵', faire: () => ouvrirPiece(piece) },
     { groupe: 'ouvrir', texte: 'Voir l’original en ligne', icone: 'dehors', si: /^https?:/.test(e.url || ''), faire: () => window.open(e.url, '_blank', 'noopener,noreferrer') },
@@ -242,7 +242,7 @@ function enteteMenu(c) {
   if (c.sorte === 'nom') { const n = c.seul ? c.nom : chefDe(c.nom); return bloc('', html(nomAffiche(n)), pluriel(gensDuNom(n, c.seul).length, 'personne')); }
   if (c.sorte === 'union') { const ps = [c.u.pere, c.u.mere].filter((x) => x && P.has(x)); return bloc('', ps.length ? ps.map((x) => html(nomComplet(x))).join(' <em>et</em> ') : 'Frères et sœurs', [c.u.dateCourt || c.u.annee || '', c.u.lieu, pluriel(c.u.enfants.length, 'enfant')].filter(Boolean).map(html).join(' · ')); }
   if (c.sorte === 'recit') { const r = VIES.recits.find((x) => x.id === c.id); return bloc('', html(r.titre), html(r.epoque || '')); }
-  if (c.sorte === 'preuve') { const e = parFiche.get(c.piece); return e ? bloc('', html(titrePiece(e)), TYPES[typeDe(e.url)]) : ''; }
+  if (c.sorte === 'preuve') { const e = parFiche.get(c.piece); return e ? bloc('', html(titrePiece(e)), TYPES[typePiece(e)]) : ''; }
   if (c.sorte === 'lieu') return bloc('', html(c.lieu), pluriel(ensemble(`lieu.${c.lieu}`).size, 'personne'));
   if (c.sorte === 'endroit') return bloc('', html(c.nom), pluriel(c.gens.length, 'personne'));
   if (c.sorte === 'marque') return bloc('', html(c.marque.t), '');

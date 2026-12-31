@@ -27,6 +27,7 @@ const vide = { naissance: { date: null, lieu: null }, deces: { date: null, lieu:
 let r = controlerDonnees({ personnes: [gens('a', '1900', null), gens('b', null, null, vide), gens('c', null, '1950', { sources: null }), gens('d', '1900', null, { naissance: { date: '1900', lieu: null }, adresses: [{ adresse: '1 rue Inventée' }] })], unions: [] });
 assert.deepEqual([r.personnes, r.familles, r.sansDate, r.sansLieu, r.sansSource, r.erreurs], [4, 0, ['b'], ['b'], ['b', 'c'], []]);
 assert.equal(controlerDonnees({}).personnes, 0);
+assert.deepEqual(controlerDonnees({ personnes: [gens('a', null, null, vide), gens('b', null, null, vide)], documents: [{ references: ['b'] }] }).sansSource, ['a']);
 
 /* ---------- Ce qui ne peut pas être ---------- */
 

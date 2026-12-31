@@ -126,7 +126,17 @@ assert.equal(js('preparer({ sorte: "essai", n: 2 }).map((a) => a.texte).join()')
 assert.equal(js('preparer({ sorte: "rien" }).length'), 0);
 
 // La page charge les nouveaux fichiers dans le bon ordre, et « celebres.js » démarre toujours en dernier.
-const index = lire('index.html'), scripts = [...index.matchAll(/<script src="\/([^"]+)"/g)].map((m) => m[1]);
+// Une pièce partagée sans URL ne se dédouble pas et ne certifie pas la filiation.
+js(`${passage('reperer.js', 'const motsDuNom')}; ${lire('preuves.js')}`);
+js(`chargerFamille.lu = { documents: [{ id: 'vente', titre: 'Maison', date: '1997', dit: 'Achat', fichier: 'doc-test.pdf', references: ['hugo', 'mona'] }] }; poserDocuments()`);
+assert.equal(js("preuvesDe('hugo')[0].piece === preuvesDe('mona')[0].piece"), true);
+assert.equal(js("preuvesFiliation('hugo').length"), 0);
+assert.equal(js("piecesVisibles().length"), 1);
+assert.ok(js("piecesVisibles()[0].t.includes('1997')"));
+js('chargerFamille.lu.documents = []; poserDocuments()');
+assert.equal(js("preuvesDe('hugo').length + piecesVisibles().length"), 0);
+
+const index = lire('index.html'), scripts = [...index.matchAll(/<script src="\/([^"]+)"/g)].map((m) => m[1].split('?')[0]);
 assert.ok(scripts.indexOf('chercher.js') < scripts.indexOf('app.js'));
 for (const f of ['eventail.js', 'vues.js', 'menu.js']) assert.ok(scripts.indexOf(f) > scripts.indexOf('app.js'), f);
 assert.equal(scripts.at(-1), 'celebres.js');

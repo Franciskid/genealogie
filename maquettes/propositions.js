@@ -8,7 +8,7 @@ const jourDit = (iso) => new Date(iso).toLocaleDateString('fr-FR', { day: 'numer
 // Ceux que touche un changement : la personne, et les membres d'une famille.
 function gensTouches(g) {
   const c = g.champs || {}, u = (g.g === 'union' || g.union) && F.find((x) => x.id === (g.union || g.id));
-  return [['personne', 'photo', 'metier', 'honneur', 'souvenir', 'enfant', 'retirer', 'raison', 'celebre'].includes(g.g) && g.id, c.pere, c.mere, ...(u ? [u.pere, u.mere] : [])].filter((x) => x && P.has(x));
+  return [['personne', 'photo', 'metier', 'honneur', 'souvenir', 'enfant', 'retirer', 'raison', 'celebre'].includes(g.g) && g.id, ...(g.references || []), c.pere, c.mere, ...(u ? [u.pere, u.mere] : [])].filter((x) => x && P.has(x));
 }
 async function lirePropositions() {
   let d; try { const r = await fetch('/api/propositions', { cache: 'no-store' }); if (!r.ok) return; d = await r.json(); } catch { return; }

@@ -77,7 +77,7 @@ L'onglet **Lien** calcule le chemin de parenté le plus court et les ancêtres c
 L'icône roue crantée en haut à droite ouvre **Administration**, divisé en sept onglets :
 - **Vue d'ensemble** relève les incohérences éventuelles (dates inversées, personnes isolées, fiches incomplètes).
 - **Données** centralise l'ajout individuel, l'import en masse GEDCOM/JSON avec aperçu, l'export complet, le tableau des fiches et le sous-onglet **Journal des données** (chaque import, ajout, modification ou suppression annulable en un clic).
-- **À valider** rassemble les propositions des proches (corrections, ajouts, souvenirs) à accepter ou refuser avant écriture.
+- **À valider** rassemble les propositions des proches (corrections, ajouts, souvenirs, documents) à accepter ou refuser avant écriture.
 - **Historique** détaille les modifications champ par champ, avec filtres par personne, auteur ou type d'opération.
 - **Revenir en arrière** permet de parcourir l'arbre tel qu'il existait à n'importe quelle étape du journal, puis de restaurer cet état.
 - **Visites** indique quand chaque compte connecté a consulté l'arbre (sans conserver d'adresse IP).
@@ -133,36 +133,16 @@ Les fichiers déposés dans `donnees/` (`armes.json`, `vies.json`, `personnalite
 
 ### 3. Joindre un document à une personne (preuves)
 
-Une preuve est un document qui établit un fait : acte de naissance, contrat de mariage, acte de vente d'une maison, lettre. Elle apparaît sur la fiche de la personne et dans l'onglet **Preuves**, et s'ouvre dans la visionneuse.
+1. Sur la fiche de la personne, sous **Preuves**, cliquez sur **Ajouter un document**. Le menu **Ajouter → Document** ouvre le même formulaire.
+2. Choisissez un **PDF, JPEG ou PNG** de 10 Mo maximum. Donnez-lui un titre, indiquez sa date si vous la connaissez et écrivez ce qu’il établit. Aucune adresse web n’est nécessaire.
+3. Pour un acte de vente, par exemple, ouvrez la fiche du premier acheteur puis cliquez sur **＋ Ajouter** et recherchez le second. Une seule copie apparaît sur les deux fiches et dans **Preuves**, où vous pouvez chercher un nom, une année ou un mot du texte.
+4. Cliquez sur **Ajouter le document** pour le publier. Un proche choisit **Proposer le document**. Seuls son auteur et les administrateurs ont accès à la pièce en attente. Un administrateur peut l’ouvrir dans **Administration → À valider** avant d’accepter ou de refuser.
 
-**Citer une source sans fichier** se fait dans le navigateur : ouvrez la fiche, modifiez-la, puis remplissez **Sources et certitude** (une adresse web facultative et ce que dit la source).
+**Confidentialité.** Une fois publié, le fichier original, métadonnées comprises, est consultable par toute personne ayant accès à l’arbre. Masquez les informations sensibles avant l’envoi.
 
-**Joindre une copie** (scan ou PDF) se fait pour l'instant sur le disque, il n'y a pas encore de bouton d'envoi :
+**Annuler et sauvegarder.** Annulez l’ajout dans le journal pour le retirer de toutes les fiches. Les fichiers restent sur le serveur, y compris après un refus, un retrait ou une annulation. Sauvegardez tout le dossier `donnees/` avec son journal et ses pièces dans `modifs/documents/`. Un export GEDCOM ou JSON seul ne contient pas les fichiers.
 
-1. Copiez le fichier dans `donnees/sources/`, par exemple `achat-maison-1912.pdf`. Formats affichés : `.jpg`, `.png` et `.pdf`, avec l'extension en minuscules (renommez `.jpeg` en `.jpg`).
-2. Décrivez-le dans `donnees/sources/catalogue.json` (créez le fichier s'il n'existe pas) :
-
-   ```json
-   [
-     {
-       "id": "achat-maison-1912",
-       "titre": "Acte de vente de la maison de Tours, 1912",
-       "url": "https://archives.famille.invalid/achat-maison-1912",
-       "date": "2026-01-15",
-       "etat": "Original conservé dans les papiers de famille",
-       "fichier": "achat-maison-1912.pdf",
-       "references": ["henri-moreau-1878"]
-     }
-   ]
-   ```
-
-   `references` liste les `id` des personnes concernées et `date` est le jour où vous avez consulté le document.
-3. Sur la fiche de chaque personne, ajoutez une source dans **Sources et certitude** avec exactement la même adresse, et ce que le document établit (« Achète la maison de Tours en 1912 »).
-4. Rechargez la page.
-
-L'adresse `url` est obligatoire, car c'est elle qui relie la fiche au document. Pour un papier de famille qui n'est pas en ligne, inventez-en une, unique par document. Si le nom de domaine contient `archives`, la preuve est classée dans **Acte d'archives**, sinon le plus souvent dans **Publication ou notice**.
-
-Pour une vignette, ajoutez une petite image JPEG dans `donnees/sources/vignettes/`, nommée comme le fichier suivi de `.jpg` (`achat-maison-1912.pdf.jpg`). Toute personne qui a accès à l'arbre peut ouvrir ces documents.
+**Sources sans copie.** Pour citer une source, modifiez la fiche et remplissez **Sources et certitude**. Le catalogue existant dans `donnees/sources/catalogue.json` reste utilisable.
 
 ### 4. Déposer directement `donnees/famille.json` sur disque (facultatif)
 
@@ -172,7 +152,7 @@ Vous pouvez aussi placer directement votre arbre dans `donnees/famille.json` (fo
 
 ### Sauvegarde et restauration
 
-En local comme avec Docker Compose, l'intégralité de vos données (arbre de base, journal des modifications et imports, photos, comptes locaux et historique des visites) réside dans `./donnees`.
+En local comme avec Docker Compose, l'intégralité de vos données (arbre de base, journal des modifications et imports, photos, documents, comptes locaux et historique des visites) réside dans `./donnees`.
 
 ```sh
 # Sauvegarde complète

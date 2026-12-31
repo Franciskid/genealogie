@@ -1244,7 +1244,7 @@ for (const m of [COUCHE, matchMedia('(max-width: 820px)')]) m.addEventListener('
 const EN_LIGNE = !['127.0.0.1', 'localhost'].includes(location.hostname);
 async function demarrer() {
   try {
-    await Promise.all([chargerFamille(), chargerCatalogue(), chargerCelebres(), chargerHistoires(), chargerVies(), chargerArmes()]); poserCelebres(); poserVies(); poserArmes(); poserPhotos();
+    await Promise.all([chargerFamille(), chargerCatalogue(), chargerCelebres(), chargerHistoires(), chargerVies(), chargerArmes()]); poserCelebres(); poserVies(); poserArmes(); poserPhotos(); poserDocuments();
   } catch (err) {
     if (EN_LIGNE) { $('#titre').textContent = 'Session terminée'; contenu.innerHTML = '<div class="chapeau"><h2>Session terminée</h2><p>Reconnectez-vous pour revoir l’arbre.</p><button type="button" class="fort">Se reconnecter</button></div>'; $('.chapeau .fort').onclick = () => location.reload(); return; }
     $('#titre').textContent = 'Données locales inaccessibles';

@@ -24,7 +24,7 @@ MAXI_HEURE = 40              # envois par compte
 PHOTOS_JOUR = 60             # par compte, petites comprises : le double de fichiers
 OCTETS_JOUR = 150 * 1024 * 1024
 
-FORMES = {"personne": modifs.PERSONNE, "union": modifs.UNION, "nom": modifs.NOM, "recit": modifs.RECIT, "honneur": modifs.HONNEUR,
+FORMES = {"document": modifs.DOCUMENT, "personne": modifs.PERSONNE, "union": modifs.UNION, "nom": modifs.NOM, "recit": modifs.RECIT, "honneur": modifs.HONNEUR,
           "photo": modifs.PHOTO, "souvenir": modifs.SOUVENIR, "raison": modifs.RAISON, "celebre": modifs.CELEBRE, "armes": {k: modifs.ARMES[k] for k in ("source", "texte")},
           "metier": {"groupe": modifs.T(100), "quoi": modifs.T(500)}}
 LIENS = ("pere", "mere", "personnes")  # on ne retouche pas qui est lié à qui : on refuse, ou l'on corrige après
@@ -81,6 +81,7 @@ def employes(p) -> set:
     r = set()
     for g in p["gestes"]:
         c = g.get("champs") or {}
+        r.update(g.get("references") or [])
         r |= {g.get("union"), c.get("pere"), c.get("mere"), *(g.get("enfants") or []), *(x.get("id") for x in c.get("personnes") or [])}
         if not g.get("neuf"):
             r |= {g.get("id"), g.get("cle")}
@@ -209,29 +210,54 @@ class Propositions:
                     for k in ("qui", "nom", "quand", "n"):
                         c.pop(k, None)
                 raise
-            self._exige_images(faits, qui, vue)
+            self._exige_depots(faits, qui, vue)
             p = {"type": "proposition", "id": f"p-{secrets.token_hex(8)}", "quand": maintenant(), "qui": qui, "nom": nom, "version": version,
                  "resume": resume or m._resumer(faits), "gestes": faits, "ids": ids, "cles": cles}
             _ajouter(self.chemin, p)
             return {"proposition": p["id"], "version": version, "ids": ids, "cles": cles, "resume": p["resume"], "avertissements": avertissements}
 
-    def _exige_images(self, faits, qui, vue) -> None:
-        """Un proche ne peut nommer que ses propres images, ou celles que tout le monde voit."""
+    def _exige_depots(self, faits, qui, vue) -> None:
+        """Un proche peut citer ses propres dépôts et les photos visibles de tous."""
         siennes = {d.get("fichier") for d in _lignes(self.depots) if str(d.get("qui", "")).casefold() == qui.casefold()}
         vues = {x["fichier"] for pid in vue.photos for x in vue.photos_de(pid)} | vue.fichiers_armes
         for g in faits:
             c = g.get("champs") or {}
+            if g["g"] == "document" and g["fichier"] not in siennes:
+                raise Refus(400, "Ce document n’a pas été envoyé par votre compte.")
             voulues = [g.get("fichier")] if g["g"] == "photo" else [c.get("photo"), c.get("fichier")] if g["g"] == "armes" else []
             if any(f and f not in siennes and f not in vues for f in voulues):
                 raise Refus(400, "Cette photo n’a pas été envoyée.")
+
+    def chemin_document(self, fichier, qui, admin):
+        """Une pièce publiée ou, en attente, réservée à son auteur et à la modération."""
+        if not modifs.DOCUMENT_RE.fullmatch(fichier):
+            return None
+        with self.m.verrou:
+            etat = self.m._courant()[2]
+            visible = fichier in etat.documents
+            if not visible and (admin or qui):
+                visible = any(g["g"] == "document" and g["fichier"] == fichier
+                              for p in self.en_attente(None if admin else qui) for g in p["gestes"])
+            return self.m.dossier / "documents" / fichier if visible else None
+
+    def _quota(self, qui, octets):
+        jour = [d for d in _lignes(self.depots) if str(d.get("qui", "")).casefold() == qui.casefold() and _recent(d.get("quand"), days=1)]
+        if len(jour) >= 2 * PHOTOS_JOUR or sum(int(d.get("octets") or 0) for d in jour) + len(octets) > OCTETS_JOUR:
+            raise Refus(429, "Vous avez envoyé beaucoup de fichiers aujourd’hui. Continuez demain.")
+
+    def recevoir_document(self, octets, mime, qui, admin):
+        with self.m.verrou:
+            if not admin:
+                self._quota(qui, octets)
+            r = self.m.document_recevoir(octets, mime)
+            _ajouter(self.depots, {"type": "document", "id": secrets.token_hex(8), "quand": maintenant(), "qui": qui, **r, "octets": len(octets)})
+            return r
 
     def recevoir_photo(self, octets: bytes, taille: str, pour: str, qui: str, admin: bool) -> dict:
         m = self.m
         with m.verrou:
             if not admin:
-                jour = [d for d in _lignes(self.depots) if str(d.get("qui", "")).casefold() == qui.casefold() and _recent(d.get("quand"), days=1)]
-                if len(jour) >= 2 * PHOTOS_JOUR or sum(int(d.get("octets") or 0) for d in jour) + len(octets) > OCTETS_JOUR:
-                    raise Refus(429, "Vous avez envoyé beaucoup de photos aujourd’hui. Continuez demain.")
+                self._quota(qui, octets)
                 # la vignette d'une image qu'on n'a pas envoyée soi-même ne se choisit pas
                 if taille == "petite" and not any(d.get("fichier") == pour and str(d.get("qui", "")).casefold() == qui.casefold() for d in _lignes(self.depots)):
                     raise Refus(400, "Envoyez d’abord la grande image.")
@@ -334,7 +360,7 @@ class Propositions:
                 v = v if v == g["champs"][k] else FORMES[g["g"]][k](v, modifs.LIBELLES.get(k, k))
                 if v != g["champs"][k]:
                     g["champs"][k], change = v, True
-            obliges = {"personne": (), "recit": ("titre", "texte"), "honneur": ("quoi",), "souvenir": ("texte", "auteur"), "raison": ("texte",)}.get(g["g"], ())
+            obliges = {"document": ("titre", "dit"), "personne": (), "recit": ("titre", "texte"), "honneur": ("quoi",), "souvenir": ("texte", "auteur"), "raison": ("texte",)}.get(g["g"], ())
             if any(k in g["champs"] and not g["champs"][k] for k in obliges) or (g.get("neuf") and g["g"] == "personne" and not (g["champs"].get("prenom") or g["champs"].get("nom"))):
                 raise Refus(400, "Il manque un champ qu’on ne peut pas laisser vide.")
         return change
